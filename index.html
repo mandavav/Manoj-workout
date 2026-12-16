@@ -295,6 +295,15 @@
         <div id="sourceStatus" class="muted" style="margin-bottom:10px;"></div>
         <button class="btn btn-danger btn-sm" onclick="resetToBuiltIn()">Reset to Built-in Plan</button>
       </div>
+
+      <div class="card">
+        <div style="font-weight:800; margin-bottom:6px;">Reset Controls</div>
+        <div class="muted" style="margin-bottom:10px;">Restart your rotation or clear local test data without losing your Google Sheet connection.</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" onclick="resetToWeek1Day1()">Reset to Week 1 · Day 1</button>
+          <button class="btn btn-danger" onclick="clearLocalHistory()">Clear Local History &amp; PRs</button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -688,6 +697,30 @@
       renderToday();
       renderSync();
       showToast('Switched to Built-in Plan');
+    }
+
+    function resetToWeek1Day1() {
+      if (!confirm('Reset your schedule back to Week 1 · Push Day? Your Google Sheet connection and workout history will stay saved.')) return;
+      state.week = 1;
+      state.dayIndex = 0;
+      state.activeWorkout = null;
+      saveState();
+      renderToday();
+      switchTab('today');
+      showToast('Reset to Week 1 · Push Day');
+    }
+
+    function clearLocalHistory() {
+      if (!confirm('Clear all local workout history, PRs, and saved weights on this phone? (Your Google Sheet Logs tab will not be deleted.)')) return;
+      state.history = [];
+      state.pendingLogs = [];
+      state.lastWeights = {};
+      state.activeWorkout = null;
+      saveState();
+      renderToday();
+      renderHistory();
+      renderSync();
+      showToast('Local history cleared');
     }
 
     function exportCSV() {
