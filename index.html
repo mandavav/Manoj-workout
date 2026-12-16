@@ -1059,4 +1059,194 @@
           `);
 
         case 'hinge_rdl':
-          
+          return wrap(`
+            <!-- Side view RDL / Deadlift -->
+            <circle cx="${p ? 186 : 140}" cy="${p ? 72 : 38}" r="10" fill="${head}"/>
+            <line x1="${p ? 176 : 140}" y1="${p ? 76 : 50}" x2="${p ? 118 : 136}" y2="${p ? 88 : 94}" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+            <polyline points="${p ? '118,88 138,116 136,143' : '136,94 138,118 136,143'}" fill="none" stroke="${limb}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Straight arms holding bar -->
+            <line x1="${p ? 166 : 140}" y1="${p ? 78 : 56}" x2="${p ? 166 : 146}" y2="${p ? 124 : 98}" stroke="${body}" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="${p ? 166 : 146}" cy="${p ? 124 : 98}" r="11" fill="none" stroke="${wt}" stroke-width="4"/>
+            <circle cx="${p ? 166 : 146}" cy="${p ? 124 : 98}" r="3.5" fill="${wt}"/>
+            <!-- Hip hinge arrow -->
+            <line x1="112" y1="90" x2="88" y2="90" stroke="${arrow}" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+          `);
+
+        case 'hip_thrust':
+          return wrap(`
+            <!-- Bench on left -->
+            <rect x="44" y="96" width="52" height="49" rx="4" fill="${equip}"/>
+            <!-- Lifter upper back on bench -->
+            <circle cx="88" cy="84" r="9" fill="${head}"/>
+            <line x1="96" y1="94" x2="${p ? 154 : 144}" y2="${p ? 94 : 124}" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+            <polyline points="${p ? '154,94 196,94 196,143' : '144,124 186,104 196,143'}" fill="none" stroke="${limb}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Barbell on hips -->
+            <circle cx="${p ? 152 : 142}" cy="${p ? 88 : 118}" r="11" fill="none" stroke="${wt}" stroke-width="4"/>
+            <circle cx="${p ? 152 : 142}" cy="${p ? 88 : 118}" r="3.5" fill="${wt}"/>
+            <!-- Up arrow -->
+            <line x1="152" y1="126" x2="152" y2="66" stroke="${arrow}" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+          `);
+
+        case 'lunge':
+          return wrap(`
+            <!-- Split stance / Bulgarian -->
+            <rect x="64" y="114" width="32" height="31" rx="3" fill="${equip}"/>
+            <circle cx="144" cy="${p ? 62 : 40}" r="10" fill="${head}"/>
+            <line x1="144" y1="${p ? 74 : 52}" x2="140" y2="${p ? 112 : 92}" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+            <!-- Front leg -->
+            <polyline points="${p ? '140,112 180,114 180,143' : '140,92 164,116 180,143'}" fill="none" stroke="${limb}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Rear leg -->
+            <polyline points="${p ? '140,112 126,138 86,114' : '140,92 114,116 86,114'}" fill="none" stroke="${limb}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Dumbbell in hand -->
+            <line x1="144" y1="${p ? 78 : 56}" x2="144" y2="${p ? 114 : 92}" stroke="${body}" stroke-width="4" stroke-linecap="round"/>
+            <rect x="137" y="${p ? 112 : 90}" width="14" height="10" rx="2" fill="${wt}"/>
+            <line x1="204" y1="54" x2="204" y2="92" stroke="${arrow}" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+          `);
+
+        case 'leg_curl':
+          return wrap(`
+            <!-- Cable tower on right -->
+            <rect x="218" y="18" width="10" height="127" fill="${equip}"/>
+            <line x1="218" y1="136" x2="${p ? 104 : 154}" y2="${p ? 104 : 138}" stroke="#64748b" stroke-width="2"/>
+            <!-- Standing lifter -->
+            <circle cx="144" cy="40" r="10" fill="${head}"/>
+            <line x1="144" y1="52" x2="144" y2="96" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+            <!-- Planted leg -->
+            <line x1="144" y1="96" x2="144" y2="143" stroke="${limb}" stroke-width="6" stroke-linecap="round"/>
+            <!-- Working leg curling back -->
+            <polyline points="144,96 144,120 ${p ? '104,104' : '154,138'}" fill="none" stroke="${body}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="${p ? 104 : 154}" cy="${p ? 104 : 138}" r="5" fill="${wt}"/>
+            <path d="M 134 136 Q 112 132 104 114" fill="none" stroke="${arrow}" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+          `);
+
+        case 'calf_raise':
+          return wrap(`
+            <!-- Step block -->
+            <rect x="122" y="135" width="36" height="10" rx="2" fill="${equip}"/>
+            <!-- Lifter rising on toes -->
+            <circle cx="140" cy="${p ? 28 : 42}" r="10" fill="${head}"/>
+            <line x1="140" y1="${p ? 40 : 54}" x2="140" y2="${p ? 86 : 100}" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+            <line x1="140" y1="${p ? 86 : 100}" x2="140" y2="${p ? 124 : 136}" stroke="${limb}" stroke-width="6" stroke-linecap="round"/>
+            <line x1="140" y1="${p ? 124 : 136}" x2="152" y2="135" stroke="${wt}" stroke-width="5" stroke-linecap="round"/>
+            <!-- Barbell -->
+            <circle cx="140" cy="${p ? 42 : 56}" r="10" fill="none" stroke="${wt}" stroke-width="4"/>
+            <line x1="176" y1="136" x2="176" y2="112" stroke="${arrow}" stroke-width="2" marker-end="url(#arr)"/>
+          `);
+
+        default:
+          return wrap(`
+            <circle cx="140" cy="46" r="10" fill="${head}"/>
+            <line x1="140" y1="58" x2="140" y2="104" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
+            <line x1="140" y1="104" x2="128" y2="143" stroke="${limb}" stroke-width="6" stroke-linecap="round"/>
+            <line x1="140" y1="104" x2="152" y2="143" stroke="${limb}" stroke-width="6" stroke-linecap="round"/>
+            <line x1="94" y1="${p ? 46 : 86}" x2="186" y2="${p ? 46 : 86}" stroke="${wt}" stroke-width="5" stroke-linecap="round"/>
+            <rect x="86" y="${p ? 36 : 76}" width="8" height="20" rx="2" fill="${wt}"/>
+            <rect x="186" y="${p ? 36 : 76}" width="8" height="20" rx="2" fill="${wt}"/>
+            <line x1="208" y1="88" x2="208" y2="46" stroke="${arrow}" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+          `);
+      }
+    }
+
+    function updateGuideVisual() {
+      document.getElementById('guideSvg').innerHTML = buildMovementSVG(currentModalPattern, currentModalPhase);
+      const pill = document.getElementById('guidePhasePill');
+      pill.textContent = currentModalPhase === 'peak' ? 'PEAK CONTRACTION' : 'START POSITION';
+      pill.className = 'phase-pill' + (currentModalPhase === 'peak' ? ' peak' : '');
+    }
+
+    function openGuide(exIdx) {
+      const ex = state.activeWorkout.exercises[exIdx];
+      currentModalPattern = detectPattern(ex.name);
+      currentModalPhase = 'start';
+      document.getElementById('guideTitle').textContent = ex.name;
+      document.getElementById('guideEquip').textContent = ex.equipment || 'Home Gym';
+      updateGuideVisual();
+
+      const badges = [];
+      if (ex.primary) ex.primary.split(',').forEach(m => badges.push(`<span class="badge">${escapeHtml(m.trim())}</span>`));
+      if (ex.secondary) ex.secondary.split(',').forEach(m => badges.push(`<span class="badge sec">${escapeHtml(m.trim())}</span>`));
+      document.getElementById('guideBadges').innerHTML = badges.join('');
+
+      const cues = (ex.cues || 'Control the weight; brace your core; use full range of motion').split(';').map(c => c.trim()).filter(Boolean);
+      document.getElementById('guideCues').innerHTML = cues.map(c => `<li>${escapeHtml(c)}</li>`).join('');
+      document.getElementById('guideYoutube').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name + ' proper form')}`;
+
+      document.getElementById('guideModal').classList.remove('hidden');
+      startGuideAnim();
+    }
+
+    function startGuideAnim() {
+      clearInterval(modalAnimTimer);
+      document.getElementById('guidePlayBtn').textContent = 'Pause';
+      modalAnimTimer = setInterval(() => {
+        currentModalPhase = currentModalPhase === 'start' ? 'peak' : 'start';
+        updateGuideVisual();
+      }, 1100);
+    }
+
+    function setGuidePhase(phase) {
+      clearInterval(modalAnimTimer);
+      modalAnimTimer = null;
+      document.getElementById('guidePlayBtn').textContent = 'Play';
+      currentModalPhase = phase;
+      updateGuideVisual();
+    }
+
+    function toggleGuideAnim() {
+      if (modalAnimTimer) {
+        clearInterval(modalAnimTimer);
+        modalAnimTimer = null;
+        document.getElementById('guidePlayBtn').textContent = 'Play';
+      } else {
+        startGuideAnim();
+      }
+    }
+
+    function closeGuide() {
+      clearInterval(modalAnimTimer);
+      modalAnimTimer = null;
+      document.getElementById('guideModal').classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      ['today', 'history', 'sync'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'history') renderHistory();
+      if (tab === 'sync') renderSync();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function initApp() {
+      try {
+        state = loadState();
+        renderToday();
+        renderHistory();
+        renderSync();
+        if (state.autoSync && state.sheetUrl) pullWorkoutsFromSheet();
+      } catch (e) {
+        state = defaultState();
+        renderToday();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
