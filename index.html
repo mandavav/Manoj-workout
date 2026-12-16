@@ -3,35 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#0a0a0c" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>IronLog · Focus Deck</title>
-  <link rel="manifest" href='data:application/manifest+json,{"name":"IronLog","short_name":"IronLog","start_url":".","display":"standalone","background_color":"#0b1120","theme_color":"#0b1120","icons":[{"src":"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b1120%22/><text x=%2250%22 y=%2266%22 font-size=%2252%22 text-anchor=%22middle%22>🏋️</text></svg>","sizes":"192x192","type":"image/svg+xml"}]}' />
+  <link rel="manifest" href='data:application/manifest+json,{"name":"IronLog","short_name":"IronLog","start_url":".","display":"standalone","background_color":"#0a0a0c","theme_color":"#0a0a0c","icons":[{"src":"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230a0a0c%22/><text x=%2250%22 y=%2266%22 font-size=%2252%22 text-anchor=%22middle%22>🏋️</text></svg>","sizes":"192x192","type":"image/svg+xml"}]}' />
   <style>
-    :root {
-      --bg: #0b1120;
-      --bg-grad: radial-gradient(circle at top center, #172554 0%, #0b1120 55%);
-      --surface: #131c31;
-      --surface-elevated: #1b2842;
-      --surface-soft: #0f172a;
-      --border: #273654;
-      --border-bright: #3b507a;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #0284c7;
-      --accent-glow: rgba(56, 189, 248, 0.22);
+    /* DEFAULT THEME: CARBON & CRIMSON (Matte Black + Red) */
+    :root, body[data-theme="crimson"] {
+      --bg: #0a0a0c;
+      --bg-grad: radial-gradient(circle at top center, #2a0d12 0%, #0a0a0c 52%);
+      --header-bg: rgba(10, 10, 12, 0.92);
+      --surface: #131317;
+      --surface-elevated: #1b1b21;
+      --surface-soft: #0e0e11;
+      --border: #27272f;
+      --border-bright: #3b3b47;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #f43f5e;
+      --accent-2: #e11d48;
+      --accent-text: #ffffff;
+      --accent-glow: rgba(244, 63, 94, 0.24);
       --green: #22c55e;
       --green-bg: rgba(34, 197, 94, 0.14);
-      --amber: #f59e0b;
+      --green-text: #86efac;
       --red: #ef4444;
+      --svg-bg: #111115;
+      --svg-floor: #27272f;
+      --svg-body: #fafafa;
+      --svg-limb: #a1a1aa;
+      --svg-equip: #52525b;
       --radius: 18px;
     }
 
-    body[data-day="Push"] { --accent: #f59e0b; --accent-2: #d97706; --accent-glow: rgba(245, 158, 11, 0.22); }
-    body[data-day="Pull"] { --accent: #38bdf8; --accent-2: #0284c7; --accent-glow: rgba(56, 189, 248, 0.22); }
-    body[data-day="Legs"] { --accent: #10b981; --accent-2: #059669; --accent-glow: rgba(16, 185, 129, 0.22); }
+    /* THEME 2: OBSIDIAN & VOLT (Matte Black + Neon Lime) */
+    body[data-theme="volt"] {
+      --bg: #09090b;
+      --bg-grad: radial-gradient(circle at top center, #1d2810 0%, #09090b 52%);
+      --header-bg: rgba(9, 9, 11, 0.92);
+      --surface: #141417;
+      --surface-elevated: #1c1c21;
+      --surface-soft: #0d0d10;
+      --border: #27272a;
+      --border-bright: #3f3f46;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #bef264;
+      --accent-2: #84cc16;
+      --accent-text: #09090b;
+      --accent-glow: rgba(190, 242, 100, 0.24);
+      --green: #4ade80;
+      --green-bg: rgba(74, 222, 128, 0.14);
+      --green-text: #86efac;
+      --red: #ef4444;
+      --svg-bg: #111114;
+      --svg-floor: #27272a;
+      --svg-body: #fafafa;
+      --svg-limb: #a1a1aa;
+      --svg-equip: #52525b;
+    }
+
+    /* THEME 3: MIDNIGHT VIOLET (Onyx + Electric Purple) */
+    body[data-theme="violet"] {
+      --bg: #0c0a14;
+      --bg-grad: radial-gradient(circle at top center, #271547 0%, #0c0a14 55%);
+      --header-bg: rgba(12, 10, 20, 0.92);
+      --surface: #151221;
+      --surface-elevated: #1e1930;
+      --surface-soft: #0f0d19;
+      --border: #2e2647;
+      --border-bright: #453969;
+      --text: #faf5ff;
+      --muted: #a79ec4;
+      --accent: #c084fc;
+      --accent-2: #9333ea;
+      --accent-text: #0c0a14;
+      --accent-glow: rgba(192, 132, 252, 0.25);
+      --green: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.14);
+      --green-text: #6ee7b7;
+      --red: #f87171;
+      --svg-bg: #120f1d;
+      --svg-floor: #2e2647;
+      --svg-body: #faf5ff;
+      --svg-limb: #a79ec4;
+      --svg-equip: #5b4d82;
+    }
+
+    /* THEME 4: CLEAN DAYLIGHT (Crisp Light Mode + Burnt Orange) */
+    body[data-theme="light"] {
+      --bg: #f3f4f6;
+      --bg-grad: linear-gradient(180deg, #e5e7eb 0%, #f3f4f6 38%);
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --surface: #ffffff;
+      --surface-elevated: #ffffff;
+      --surface-soft: #f3f4f6;
+      --border: #e5e7eb;
+      --border-bright: #d1d5db;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #ea580c;
+      --accent-2: #c2410c;
+      --accent-text: #ffffff;
+      --accent-glow: rgba(234, 88, 12, 0.16);
+      --green: #16a34a;
+      --green-bg: rgba(22, 163, 74, 0.12);
+      --green-text: #15803d;
+      --red: #dc2626;
+      --svg-bg: #f9fafb;
+      --svg-floor: #d1d5db;
+      --svg-body: #111827;
+      --svg-limb: #6b7280;
+      --svg-equip: #9ca3af;
+    }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -44,6 +129,7 @@
       color: var(--text);
       padding-bottom: 100px;
       min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     /* HEADER */
@@ -51,7 +137,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(11, 17, 32, 0.9);
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -70,16 +156,36 @@
       height: 30px;
       border-radius: 9px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0b1120;
+      color: var(--accent-text);
       font-weight: 900;
       font-size: 0.95rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 16px var(--accent-glow);
+      box-shadow: 0 0 14px var(--accent-glow);
     }
     .brand { font-size: 1.12rem; font-weight: 900; letter-spacing: 0.6px; }
-    .header-right { display: flex; align-items: center; gap: 8px; }
+    .header-right { display: flex; align-items: center; gap: 7px; }
+    .theme-btn {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-bright);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .theme-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
     .pill {
       font-size: 0.7rem;
       font-weight: 700;
@@ -90,19 +196,19 @@
       color: var(--text);
       white-space: nowrap;
     }
-    .pill.sheet { border-color: rgba(34, 197, 94, 0.6); color: #86efac; background: var(--green-bg); }
+    .pill.sheet { border-color: rgba(34, 197, 94, 0.5); color: var(--green-text); background: var(--green-bg); }
     .pill.accent { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
 
     .container { max-width: 680px; margin: 0 auto; padding: 14px 14px 24px; }
 
     /* HERO BANNER */
     .hero {
-      background: linear-gradient(145deg, var(--surface-elevated), var(--surface));
+      background: var(--surface-elevated);
       border: 1px solid var(--border-bright);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
       position: relative;
       overflow: hidden;
     }
@@ -110,8 +216,8 @@
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent), transparent 85%);
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent 90%);
     }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .hero-kicker {
@@ -121,7 +227,7 @@
       color: var(--accent);
       font-weight: 800;
     }
-    .hero-title { font-size: 1.45rem; font-weight: 900; margin: 4px 0 8px; letter-spacing: -0.2px; }
+    .hero-title { font-size: 1.48rem; font-weight: 900; margin: 4px 0 8px; letter-spacing: -0.2px; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
 
     /* MODE TOGGLE */
@@ -146,7 +252,7 @@
     }
     .mode-btn.active {
       background: var(--accent);
-      color: #0b1120;
+      color: var(--accent-text);
       box-shadow: 0 2px 10px var(--accent-glow);
     }
 
@@ -221,18 +327,18 @@
     .step-item.active .step-dot {
       border-color: var(--accent);
       background: var(--accent);
-      color: #0b1120;
-      box-shadow: 0 0 14px var(--accent-glow);
+      color: var(--accent-text);
+      box-shadow: 0 0 12px var(--accent-glow);
       transform: scale(1.08);
     }
     .step-item.done .step-dot {
       border-color: var(--green);
       background: var(--green-bg);
-      color: #86efac;
+      color: var(--green-text);
     }
     .step-item.done.active .step-dot {
       background: var(--green);
-      color: #052e16;
+      color: #ffffff;
     }
     .step-lbl {
       font-size: 0.64rem;
@@ -246,19 +352,15 @@
 
     /* FOCUS DECK CARD */
     .card {
-      background: linear-gradient(160deg, var(--surface-elevated), var(--surface));
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
     }
-    .deck-card {
-      border-color: var(--border-bright);
-    }
-    .deck-card.completed-card {
-      border-color: rgba(34, 197, 94, 0.55);
-    }
+    .deck-card { border-color: var(--border-bright); }
+    .deck-card.completed-card { border-color: var(--green); }
     .ex-top-meta {
       display: flex;
       justify-content: space-between;
@@ -290,7 +392,7 @@
       border: 1px solid var(--border);
     }
     .badge.sec { color: var(--muted); }
-    .badge.equip { color: #e2e8f0; border-color: var(--border-bright); }
+    .badge.equip { color: var(--text); border-color: var(--border-bright); }
 
     /* INLINE MOVEMENT GUIDE PANEL */
     .guide-toggle-btn {
@@ -298,7 +400,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 23, 42, 0.72);
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
@@ -316,7 +418,7 @@
       margin-bottom: 0;
     }
     .inline-guide {
-      background: #0b1222;
+      background: var(--surface-soft);
       border: 1px solid var(--accent);
       border-top: none;
       border-bottom-left-radius: 12px;
@@ -325,7 +427,7 @@
       margin-bottom: 14px;
     }
     .svg-stage {
-      background: #0f172a;
+      background: var(--svg-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 8px;
@@ -341,12 +443,12 @@
       letter-spacing: 0.6px;
       padding: 3px 10px;
       border-radius: 999px;
-      background: #1e293b;
+      background: var(--surface-elevated);
       color: var(--accent);
       border: 1px solid var(--border);
     }
-    .phase-pill.peak { color: #86efac; border-color: var(--green); }
-    .cue-list { margin: 8px 0 10px; padding-left: 18px; font-size: 0.83rem; color: #e2e8f0; line-height: 1.48; }
+    .phase-pill.peak { color: var(--green-text); border-color: var(--green); background: var(--green-bg); }
+    .cue-list { margin: 8px 0 10px; padding-left: 18px; font-size: 0.83rem; color: var(--text); line-height: 1.48; }
 
     /* SETS TABLE */
     .set-header-row {
@@ -369,11 +471,9 @@
       margin-bottom: 8px;
       padding: 4px;
       border-radius: 10px;
-      transition: background 0.2s ease, opacity 0.2s ease;
+      transition: background 0.2s ease;
     }
-    .set-row.done {
-      background: rgba(34, 197, 94, 0.1);
-    }
+    .set-row.done { background: var(--green-bg); }
     .set-num {
       font-size: 0.78rem;
       color: var(--muted);
@@ -408,7 +508,7 @@
     .check-btn.active {
       background: var(--green);
       border-color: var(--green);
-      color: #052e16;
+      color: #ffffff;
       box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
     }
     .ex-actions {
@@ -429,7 +529,7 @@
       margin-bottom: 14px;
     }
     .btn {
-      background: var(--surface-elevated);
+      background: var(--surface-soft);
       color: var(--text);
       border: 1px solid var(--border-bright);
       border-radius: 11px;
@@ -444,24 +544,54 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       border-color: var(--accent);
-      color: #0b1120;
+      color: var(--accent-text);
       font-weight: 800;
     }
     .btn-green {
       background: linear-gradient(135deg, #22c55e, #16a34a);
-      border-color: #4ade80;
-      color: #052e16;
+      border-color: #22c55e;
+      color: #ffffff;
       font-weight: 900;
     }
-    .btn-danger { background: #7f1d1d; border-color: var(--red); color: #fecaca; }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: var(--red); color: var(--red); }
     .btn-sm { padding: 6px 10px; font-size: 0.74rem; border-radius: 8px; }
     .btn-lg { padding: 13px 14px; font-size: 0.94rem; }
     .btn-block { width: 100%; padding: 14px; font-size: 0.96rem; font-weight: 800; }
 
+    /* THEME SWATCHES */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .swatch-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .swatch-btn.active { border-color: var(--accent); background: var(--accent-glow); }
+    .swatch-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.25);
+      flex-shrink: 0;
+    }
+
     /* STATS & HISTORY */
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .stat-box {
-      background: linear-gradient(160deg, var(--surface-elevated), var(--surface));
+      background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 13px 8px;
@@ -476,7 +606,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(11, 17, 32, 0.96);
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
@@ -502,7 +632,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.85);
+      background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
@@ -511,7 +641,7 @@
       z-index: 60;
     }
     .modal {
-      background: linear-gradient(160deg, var(--surface-elevated), var(--surface));
+      background: var(--surface-elevated);
       border: 1px solid var(--accent);
       border-radius: 20px;
       width: 100%;
@@ -519,19 +649,16 @@
       max-height: 90vh;
       overflow-y: auto;
       padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
-    .trophy-banner {
-      text-align: center;
-      margin-bottom: 14px;
-    }
+    .trophy-banner { text-align: center; margin-bottom: 14px; }
     .trophy-icon { font-size: 2.4rem; margin-bottom: 4px; }
     .pr-chip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: var(--green-bg);
+      border: 1px solid var(--green);
       border-radius: 10px;
       padding: 8px 10px;
       margin-bottom: 6px;
@@ -539,7 +666,7 @@
     }
     .pr-tag {
       background: var(--green);
-      color: #052e16;
+      color: #ffffff;
       font-size: 0.66rem;
       font-weight: 900;
       padding: 2px 7px;
@@ -556,18 +683,18 @@
       left: 50%;
       transform: translateX(-50%);
       background: var(--accent);
-      color: #0b1120;
+      color: var(--accent-text);
       font-weight: 800;
       font-size: 0.82rem;
       padding: 9px 16px;
       border-radius: 999px;
       z-index: 70;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       white-space: nowrap;
     }
   </style>
 </head>
-<body data-day="Push">
+<body data-theme="crimson">
   <header>
     <div class="header-inner">
       <div class="brand-wrap">
@@ -575,6 +702,10 @@
         <div class="brand">IRONLOG</div>
       </div>
       <div class="header-right">
+        <button class="theme-btn" onclick="cycleTheme()" title="Switch Color Theme">
+          <span class="theme-dot"></span>
+          <span id="themeLabel">Crimson</span>
+        </button>
         <div id="sourcePill" class="pill">Built-in Plan</div>
       </div>
     </div>
@@ -659,6 +790,29 @@
     <!-- SYNC TAB -->
     <section id="tab-sync" class="hidden">
       <div class="card">
+        <div style="font-weight:800; margin-bottom:4px;">Color Theme</div>
+        <div class="muted" style="margin-bottom:8px;">Tap any palette to switch instantly (you can also tap the theme button in the top bar).</div>
+        <div class="swatch-grid">
+          <button class="swatch-btn" id="swatch-crimson" onclick="applyTheme('crimson')">
+            <span class="swatch-circle" style="background:linear-gradient(135deg,#f43f5e,#0a0a0c);"></span>
+            <span>Carbon &amp; Crimson</span>
+          </button>
+          <button class="swatch-btn" id="swatch-volt" onclick="applyTheme('volt')">
+            <span class="swatch-circle" style="background:linear-gradient(135deg,#bef264,#09090b);"></span>
+            <span>Obsidian &amp; Volt</span>
+          </button>
+          <button class="swatch-btn" id="swatch-violet" onclick="applyTheme('violet')">
+            <span class="swatch-circle" style="background:linear-gradient(135deg,#c084fc,#0c0a14);"></span>
+            <span>Midnight Violet</span>
+          </button>
+          <button class="swatch-btn" id="swatch-light" onclick="applyTheme('light')">
+            <span class="swatch-circle" style="background:linear-gradient(135deg,#ea580c,#ffffff);"></span>
+            <span>Clean Daylight</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
         <div style="font-weight:800; margin-bottom:6px;">Google Sheets Web App URL</div>
         <div class="muted" style="margin-bottom:10px;">Connect your deployed Google Apps Script URL to pull your Workouts tab and back up Logs.</div>
         <input id="sheetUrlInput" class="input input-left" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:10px;" />
@@ -692,7 +846,7 @@
   <nav class="tab-bar">
     <button class="tab-btn active" id="nav-today" onclick="switchTab('today')"><span>🏋️</span><span>Today</span></button>
     <button class="tab-btn" id="nav-history" onclick="switchTab('history')"><span>📈</span><span>History &amp; PRs</span></button>
-    <button class="tab-btn" id="nav-sync" onclick="switchTab('sync')"><span>☁️</span><span>Sync</span></button>
+    <button class="tab-btn" id="nav-sync" onclick="switchTab('sync')"><span>⚙️</span><span>Sync &amp; Theme</span></button>
   </nav>
 
   <!-- POST-WORKOUT SUMMARY MODAL -->
@@ -711,7 +865,7 @@
       </div>
 
       <div id="sumPRSection" class="hidden" style="margin-bottom:14px;">
-        <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.6px; color:#86efac; margin-bottom:6px;">New Personal Records</div>
+        <div style="font-size:0.78rem; font-weight:800; text-transform:uppercase; letter-spacing:0.6px; color:var(--green-text); margin-bottom:6px;">New Personal Records</div>
         <div id="sumPRList"></div>
       </div>
 
@@ -736,6 +890,12 @@
       3: 'High-Rep Volume',
       4: 'Heavy + Burnout'
     };
+    const COLOR_THEMES = [
+      { id: 'crimson', label: 'Crimson', bg: '#0a0a0c' },
+      { id: 'volt', label: 'Volt', bg: '#09090b' },
+      { id: 'violet', label: 'Violet', bg: '#0c0a14' },
+      { id: 'light', label: 'Daylight', bg: '#f3f4f6' }
+    ];
 
     const BUILTIN_PLAN = [
       { Week:1, Theme:'Classic Hypertrophy', Day:'Push', Order:1, Exercise:'Barbell Flat Bench Press', Sets:4, Reps:'8-10', Equipment:'Barbell, Bench', PrimaryMuscles:'Chest', SecondaryMuscles:'Front Delts, Triceps', FormCues:'Retract shoulder blades; lower bar to mid-chest; drive feet into floor', SwapOptions:'Dumbbell Floor Press; Cable Chest Press' },
@@ -760,7 +920,7 @@
     ];
 
     let state = null;
-    let viewMode = 'focus'; // 'focus' | 'list'
+    let viewMode = 'focus';
     let focusIndex = 0;
     let openGuideIndex = null;
     let guidePhase = 'start';
@@ -771,6 +931,7 @@
       return {
         week: 1,
         dayIndex: 0,
+        colorTheme: 'crimson',
         sheetUrl: DEFAULT_SHEET_URL,
         autoSync: false,
         planSource: 'builtin',
@@ -790,6 +951,7 @@
         const parsed = JSON.parse(raw);
         const merged = Object.assign(defaultState(), parsed);
         if (!merged.sheetUrl) merged.sheetUrl = DEFAULT_SHEET_URL;
+        if (!COLOR_THEMES.some(t => t.id === merged.colorTheme)) merged.colorTheme = 'crimson';
         return merged;
       } catch (e) {
         return defaultState();
@@ -798,6 +960,29 @@
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function applyTheme(themeId, silent) {
+      const found = COLOR_THEMES.find(t => t.id === themeId) || COLOR_THEMES[0];
+      state.colorTheme = found.id;
+      document.body.setAttribute('data-theme', found.id);
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', found.bg);
+      const lbl = document.getElementById('themeLabel');
+      if (lbl) lbl.textContent = found.label;
+      COLOR_THEMES.forEach(t => {
+        const btn = document.getElementById('swatch-' + t.id);
+        if (btn) btn.classList.toggle('active', t.id === found.id);
+      });
+      saveState();
+      if (openGuideIndex !== null) updateInlineVisual();
+      if (!silent) showToast('Theme: ' + found.label);
+    }
+
+    function cycleTheme() {
+      const idx = COLOR_THEMES.findIndex(t => t.id === state.colorTheme);
+      const next = COLOR_THEMES[(idx + 1) % COLOR_THEMES.length];
+      applyTheme(next.id);
     }
 
     function getActivePlan() {
@@ -902,7 +1087,6 @@
           <h2 class="ex-title">${escapeHtml(ex.name)} ${done ? '<span style="color:var(--green);">✓</span>' : ''}</h2>
           <div class="badge-row">${badges.join('')}</div>
 
-          <!-- INLINE MOVEMENT GUIDE TOGGLE -->
           <button class="guide-toggle-btn ${isGuideOpen ? 'open' : ''}" onclick="toggleInlineGuide(${exIdx})">
             <span>🎬 Movement Guide &amp; Form Cues</span>
             <span>${isGuideOpen ? '▲ Hide' : '▼ Show'}</span>
@@ -954,7 +1138,6 @@
     function renderToday() {
       ensureActiveWorkout();
       const w = state.activeWorkout;
-      document.body.setAttribute('data-day', w.day);
 
       document.getElementById('heroDate').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
       document.getElementById('heroTitle').textContent = `${w.day.toUpperCase()} DAY`;
@@ -969,7 +1152,6 @@
       pill.className = 'pill' + (state.planSource === 'sheet' ? ' sheet' : '');
       document.getElementById('refreshPlanBtn').classList.toggle('hidden', !state.sheetUrl);
 
-      // Compute live progress & volume
       let totalSets = 0, doneSets = 0, liveVol = 0;
       w.exercises.forEach(ex => {
         ex.sets.forEach(s => {
@@ -985,7 +1167,6 @@
       document.getElementById('liveVolText').textContent = `${liveVol.toLocaleString()} lbs volume`;
       document.getElementById('progressFill').style.width = `${pct}%`;
 
-      // Render Stepper (Focus Mode)
       const stepperCard = document.getElementById('stepperCard');
       const focusNav = document.getElementById('focusNav');
       stepperCard.classList.toggle('hidden', viewMode !== 'focus');
@@ -1014,7 +1195,6 @@
         }
       }
 
-      // Render cards
       const container = document.getElementById('exerciseList');
       if (viewMode === 'focus') {
         container.innerHTML = renderExerciseCard(w.exercises[focusIndex], focusIndex, w.exercises.length);
@@ -1026,7 +1206,6 @@
     function updateSet(exIdx, sIdx, field, val) {
       state.activeWorkout.exercises[exIdx].sets[sIdx][field] = val;
       saveState();
-      // Update live volume without losing input focus
       let liveVol = 0;
       state.activeWorkout.exercises.forEach(ex => ex.sets.forEach(s => {
         if (s.done) liveVol += (Number(s.weight || 0) * Number(s.reps || 0));
@@ -1104,7 +1283,6 @@
       showToast('Added ' + name);
     }
 
-    // --- POST-WORKOUT SUMMARY CARD ---
     function getExistingPRs() {
       const prs = {};
       state.history.forEach(h => {
@@ -1166,7 +1344,7 @@
         document.getElementById('sumPRList').innerHTML = newPRs.map(p => `
           <div class="pr-chip">
             <div><strong>${escapeHtml(p.name)}</strong><span class="pr-tag">PR</span></div>
-            <div style="color:#86efac; font-weight:800;">${p.wt}×${p.rp} (${p.est} 1RM)</div>
+            <div style="color:var(--green-text); font-weight:800;">${p.wt}×${p.rp} (${p.est} 1RM)</div>
           </div>
         `).join('');
       } else {
@@ -1380,7 +1558,6 @@
       a.click();
     }
 
-    // --- INLINE MOVEMENT GUIDE CONTROLS ---
     function toggleInlineGuide(exIdx) {
       if (openGuideIndex === exIdx) {
         openGuideIndex = null;
@@ -1441,7 +1618,6 @@
       }
     }
 
-    // --- 19-PATTERN SVG MOVEMENT DIAGRAMS ---
     function detectPattern(name) {
       const n = name.toLowerCase();
       if (n.includes('incline') && (n.includes('bench') || n.includes('press'))) return 'bench_incline';
@@ -1469,12 +1645,15 @@
 
     function buildMovementSVG(pattern, phase) {
       const p = phase === 'peak';
-      const head = '#38bdf8';
-      const body = '#f8fafc';
-      const limb = '#cbd5e1';
-      const equip = '#475569';
-      const wt = '#22c55e';
-      const arrow = '#38bdf8';
+      const cs = getComputedStyle(document.body);
+      const bg = cs.getPropertyValue('--svg-bg').trim() || '#111115';
+      const floor = cs.getPropertyValue('--svg-floor').trim() || '#27272f';
+      const head = cs.getPropertyValue('--accent').trim() || '#f43f5e';
+      const body = cs.getPropertyValue('--svg-body').trim() || '#fafafa';
+      const limb = cs.getPropertyValue('--svg-limb').trim() || '#a1a1aa';
+      const equip = cs.getPropertyValue('--svg-equip').trim() || '#52525b';
+      const wt = cs.getPropertyValue('--green').trim() || '#22c55e';
+      const arrow = head;
 
       const wrap = (inner) => `<svg viewBox="0 0 280 165" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -1482,8 +1661,8 @@
             <path d="M 0 1 L 10 5 L 0 9 z" fill="${arrow}" />
           </marker>
         </defs>
-        <rect width="280" height="165" rx="10" fill="#0f172a"/>
-        <line x1="20" y1="145" x2="260" y2="145" stroke="#1e293b" stroke-width="3"/>
+        <rect width="280" height="165" rx="10" fill="${bg}"/>
+        <line x1="20" y1="145" x2="260" y2="145" stroke="${floor}" stroke-width="3"/>
         ${inner}
       </svg>`;
 
@@ -1532,8 +1711,8 @@
           return wrap(`
             <rect x="28" y="18" width="8" height="127" fill="${equip}"/>
             <rect x="244" y="18" width="8" height="127" fill="${equip}"/>
-            <line x1="36" y1="74" x2="${p ? 132 : 84}" y2="74" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2"/>
-            <line x1="244" y1="74" x2="${p ? 148 : 196}" y2="74" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2"/>
+            <line x1="36" y1="74" x2="${p ? 132 : 84}" y2="74" stroke="${limb}" stroke-width="2" stroke-dasharray="3 2"/>
+            <line x1="244" y1="74" x2="${p ? 148 : 196}" y2="74" stroke="${limb}" stroke-width="2" stroke-dasharray="3 2"/>
             <circle cx="140" cy="46" r="10" fill="${head}"/>
             <line x1="140" y1="58" x2="140" y2="104" stroke="${body}" stroke-width="9" stroke-linecap="round"/>
             <line x1="140" y1="104" x2="128" y2="143" stroke="${limb}" stroke-width="6" stroke-linecap="round"/>
@@ -1562,7 +1741,7 @@
           return wrap(`
             <rect x="218" y="16" width="10" height="129" fill="${equip}"/>
             <line x1="218" y1="26" x2="180" y2="26" stroke="${equip}" stroke-width="6"/>
-            <line x1="184" y1="26" x2="${p ? 168 : 178}" y2="${p ? 106 : 74}" stroke="#64748b" stroke-width="2"/>
+            <line x1="184" y1="26" x2="${p ? 168 : 178}" y2="${p ? 106 : 74}" stroke="${limb}" stroke-width="2"/>
             <circle cx="132" cy="44" r="10" fill="${head}"/>
             <line x1="132" y1="56" x2="132" y2="104" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
             <line x1="132" y1="104" x2="126" y2="143" stroke="${limb}" stroke-width="6" stroke-linecap="round"/>
@@ -1574,7 +1753,7 @@
         case 'tricep_overhead':
           return wrap(`
             <rect x="52" y="16" width="10" height="129" fill="${equip}"/>
-            <line x1="62" y1="78" x2="${p ? 176 : 122}" y2="${p ? 28 : 42}" stroke="#64748b" stroke-width="2"/>
+            <line x1="62" y1="78" x2="${p ? 176 : 122}" y2="${p ? 28 : 42}" stroke="${limb}" stroke-width="2"/>
             <circle cx="148" cy="48" r="10" fill="${head}"/>
             <line x1="146" y1="60" x2="138" y2="104" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
             <line x1="138" y1="104" x2="126" y2="143" stroke="${limb}" stroke-width="6" stroke-linecap="round"/>
@@ -1586,7 +1765,7 @@
         case 'pulldown':
           return wrap(`
             <line x1="90" y1="16" x2="190" y2="16" stroke="${equip}" stroke-width="6"/>
-            <line x1="140" y1="16" x2="140" y2="${p ? 64 : 30}" stroke="#64748b" stroke-width="2"/>
+            <line x1="140" y1="16" x2="140" y2="${p ? 64 : 30}" stroke="${limb}" stroke-width="2"/>
             <rect x="116" y="114" width="48" height="8" rx="2" fill="${equip}"/>
             <rect x="136" y="122" width="8" height="23" fill="${equip}"/>
             <circle cx="140" cy="54" r="10" fill="${head}"/>
@@ -1612,7 +1791,7 @@
           return wrap(`
             <rect x="224" y="18" width="10" height="127" fill="${equip}"/>
             <rect x="64" y="114" width="105" height="8" rx="2" fill="${equip}"/>
-            <line x1="224" y1="92" x2="${p ? 128 : 174}" y2="92" stroke="#64748b" stroke-width="2"/>
+            <line x1="224" y1="92" x2="${p ? 128 : 174}" y2="92" stroke="${limb}" stroke-width="2"/>
             <circle cx="102" cy="54" r="10" fill="${head}"/>
             <line x1="102" y1="66" x2="102" y2="112" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
             <polyline points="102,112 152,112 184,126" fill="none" stroke="${limb}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1623,7 +1802,7 @@
         case 'straight_arm_pulldown':
           return wrap(`
             <rect x="222" y="16" width="10" height="129" fill="${equip}"/>
-            <line x1="222" y1="28" x2="${p ? 142 : 186}" y2="${p ? 104 : 46}" stroke="#64748b" stroke-width="2"/>
+            <line x1="222" y1="28" x2="${p ? 142 : 186}" y2="${p ? 104 : 46}" stroke="${limb}" stroke-width="2"/>
             <circle cx="132" cy="48" r="10" fill="${head}"/>
             <line x1="128" y1="60" x2="112" y2="104" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
             <line x1="112" y1="104" x2="108" y2="143" stroke="${limb}" stroke-width="6" stroke-linecap="round"/>
@@ -1635,7 +1814,7 @@
         case 'face_pull':
           return wrap(`
             <rect x="222" y="16" width="10" height="129" fill="${equip}"/>
-            <line x1="222" y1="48" x2="${p ? 142 : 184}" y2="48" stroke="#64748b" stroke-width="2"/>
+            <line x1="222" y1="48" x2="${p ? 142 : 184}" y2="48" stroke="${limb}" stroke-width="2"/>
             <circle cx="116" cy="46" r="10" fill="${head}"/>
             <line x1="116" y1="58" x2="112" y2="104" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
             <line x1="112" y1="104" x2="102" y2="143" stroke="${limb}" stroke-width="6" stroke-linecap="round"/>
@@ -1713,7 +1892,7 @@
         case 'leg_curl':
           return wrap(`
             <rect x="218" y="18" width="10" height="127" fill="${equip}"/>
-            <line x1="218" y1="136" x2="${p ? 104 : 154}" y2="${p ? 104 : 138}" stroke="#64748b" stroke-width="2"/>
+            <line x1="218" y1="136" x2="${p ? 104 : 154}" y2="${p ? 104 : 138}" stroke="${limb}" stroke-width="2"/>
             <circle cx="144" cy="40" r="10" fill="${head}"/>
             <line x1="144" y1="52" x2="144" y2="96" stroke="${body}" stroke-width="8" stroke-linecap="round"/>
             <line x1="144" y1="96" x2="144" y2="143" stroke="${limb}" stroke-width="6" stroke-linecap="round"/>
@@ -1774,12 +1953,14 @@
     function initApp() {
       try {
         state = loadState();
+        applyTheme(state.colorTheme || 'crimson', true);
         renderToday();
         renderHistory();
         renderSync();
         if (state.autoSync && state.sheetUrl) pullWorkoutsFromSheet();
       } catch (e) {
         state = defaultState();
+        applyTheme('crimson', true);
         renderToday();
       }
     }
