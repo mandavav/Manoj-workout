@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FF7B54" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="FirstBites" />
+  <title>FirstBites — Baby Solid Food Tracker</title>
+  <style>
+    :root {
+      --bg: #FFF9F5;
+      --surface: #FFFFFF;
+      --surface-soft: #FFF2EA;
+      --primary: #FF7B54;
+      --primary-dark: #E8623B;
+      --primary-light: #FFE6DC;
+      --secondary: #38A3A5;
+      --secondary-light: #E2F5F5;
+      --accent: #FFB26B;
+      --text: #2D2A32;
+      --text-muted: #76707E;
+      --border: #F0E4DC;
+      --success: #2E9E6B;
+      --success-bg: #E6F7EF;
+      --warning: #D9822B;
+      --warning-bg: #FFF4E5;
+      --danger: #D94E4E;
+      --danger-bg: #FDECEC;
+      --shadow: 0 4px 16px rgba(45, 42, 50, 0.06);
+      --radius: 18px;
+      --nav-height: 70px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overscroll-behavior-y: none;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-height) + 28px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    /* Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 249, 245, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 14px 18px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(240, 228, 220, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(255, 123, 84, 0.28);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-add-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 123, 84, 0.3);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .header-add-btn:active {
+      transform: scale(0.96);
+      background: var(--primary-dark);
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      padding: 16px;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    /* Progress Rings */
+    .rings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ring-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .ring-card:active {
+      transform: scale(0.98);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 10px;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 92px;
+      height: 92px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: #F3EAE4;
+      stroke-width: 9;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke-width: 9;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-num {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .ring-den {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .ring-label {
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .ring-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 3px 0 0;
+    }
+
+    /* Quick Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    /* Sample Data Banner */
+    .empty-banner {
+      background: linear-gradient(135deg, #FFF2EA, #E8F8F8);
+      border: 1px dashed var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .empty-banner h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .empty-banner p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-soft { background: var(--surface-soft); color: var(--primary-dark); }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+    .btn-full { width: 100%; }
+
+    /* Meal Items */
+    .meal-date-header {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin: 14px 4px 8px;
+    }
+
+    .meal-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(45, 42, 50, 0.04);
+    }
+
+    .meal-emoji {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .meal-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .meal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .meal-name {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meal-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .meal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #F4EFEA;
+      color: var(--text-muted);
+    }
+
+    .pill-allergen {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .pill-reaction {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .pill-ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .meal-notes {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    /* Filters & Search */
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .chips-scroll::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* 100 Foods Grid */
+    .foods-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .food-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .food-tile:active { transform: scale(0.98); }
+
+    .food-tile.tried {
+      border-color: #BDE7D4;
+      background: #F9FEFB;
+    }
+
+    .food-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .food-tile-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .food-tile-emoji {
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .food-tile-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .food-cat {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .count-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    /* Allergens List */
+    .allergen-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .allergen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .allergen-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .allergen-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .allergen-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .allergen-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .exposure-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      gap: 10px;
+    }
+
+    .exposure-dots {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .exp-seg {
+      height: 8px;
+      flex: 1;
+      border-radius: 999px;
+      background: #EFE7E1;
+    }
+
+    .exp-seg.filled {
+      background: var(--secondary);
+    }
+
+    .exp-seg.flagged {
+      background: var(--danger);
+    }
+
+    .exp-text {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      min-width: 78px;
+      text-align: right;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 30;
+    }
+
+    .nav-item {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+
+    .nav-item .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 26, 34, 0.5);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      border-radius: 24px 24px 0 0;
+      padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #F4EFEA;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #FFFDFB;
+      outline: none;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .choice-chip {
+      border: 1px solid var(--border);
+      background: #FFFDFB;
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-chip.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .choice-chip.allergen-selected {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .choice-chip.reaction-selected {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .enjoy-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .enjoy-btn {
+      border: 1px solid var(--border);
+      background: #FFFDFB;
+      border-radius: 12px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .enjoy-btn span.emo {
+      font-size: 20px;
+    }
+
+    .enjoy-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Autocomplete */
+    .autocomplete-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      max-height: 190px;
+      overflow-y: auto;
+      z-index: 60;
+      display: none;
+    }
+
+    .autocomplete-list.show {
+      display: block;
+    }
+
+    .auto-item {
+      padding: 10px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #F7F1EC;
+    }
+
+    .auto-item:last-child { border-bottom: none; }
+    .auto-item:hover { background: var(--surface-soft); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 18px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2D2A32;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 80;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row:last-child { border-bottom: none; }
+
+    .setting-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon">🥑</div>
+        <div>
+          <h1 id="appTitle">FirstBites</h1>
+          <p id="appSubtitle">6-Month Solid Food Journey</p>
+        </div>
+      </div>
+      <button class="header-add-btn" onclick="openMealModal()">＋ Log Meal</button>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="view-home" class="view active">
+      <div id="homeEmptyBanner" class="empty-banner" style="display:none;">
+        <h3>Ready for First Bites? 🥄</h3>
+        <p>Start logging your little one's first foods, track Top 9 allergen exposures, or load sample data to explore how everything works.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="openMealModal()">＋ Log First Meal</button>
+          <button class="btn btn-outline" onclick="loadSampleData()">✨ Load sample data to explore</button>
+        </div>
+      </div>
+
+      <!-- Progress Rings -->
+      <div class="rings-grid">
+        <div class="ring-card" onclick="switchTab('foods')">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+              <circle id="ringFoods" class="ring-fg" cx="50" cy="50" r="40" stroke="#FF7B54" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-num" id="foodsTriedCount">0</div>
+              <div class="ring-den">/ 100</div>
+            </div>
+          </div>
+          <p class="ring-label">100 First Foods</p>
+          <p class="ring-sub" id="foodsPercentSub">0% explored</p>
+        </div>
+
+        <div class="ring-card" onclick="switchTab('allergens')">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+              <circle id="ringAllergens" class="ring-fg" cx="50" cy="50" r="40" stroke="#38A3A5" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-num" id="allergensDoneCount">0</div>
+              <div class="ring-den">/ 9</div>
+            </div>
+          </div>
+          <p class="ring-label">Top 9 Allergens</p>
+          <p class="ring-sub" id="allergensSub">Introduced</p>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val" id="statMeals">0</div>
+          <div class="stat-lbl">Meals Logged</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statFavorites">0</div>
+          <div class="stat-lbl">😍 Favorites</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statTryAgain">0</div>
+          <div class="stat-lbl">🔄 Try Again</div>
+        </div>
+      </div>
+
+      <!-- Recent Meals -->
+      <div class="card">
+        <div class="section-title">
+          <span>Recent Meals</span>
+          <button class="link-btn" onclick="switchTab('log')">See all →</button>
+        </div>
+        <div id="homeRecentMeals"></div>
+      </div>
+    </main>
+
+    <!-- MEAL JOURNAL (LOG) VIEW -->
+    <main id="view-log" class="view">
+      <div class="chips-scroll" id="logMealFilters">
+        <button class="filter-chip active" data-meal="All" onclick="setLogMealFilter('All')">All Meals</button>
+        <button class="filter-chip" data-meal="Breakfast" onclick="setLogMealFilter('Breakfast')">🌅 Breakfast</button>
+        <button class="filter-chip" data-meal="Lunch" onclick="setLogMealFilter('Lunch')">☀️ Lunch</button>
+        <button class="filter-chip" data-meal="Dinner" onclick="setLogMealFilter('Dinner')">🌙 Dinner</button>
+        <button class="filter-chip" data-meal="Snack" onclick="setLogMealFilter('Snack')">🍎 Snack</button>
+      </div>
+      <div class="chips-scroll" id="logReactionFilters">
+        <button class="filter-chip active" data-react="All" onclick="setLogReactionFilter('All')">All Reactions</button>
+        <button class="filter-chip" data-react="None" onclick="setLogReactionFilter('None')">✅ No Reaction</button>
+        <button class="filter-chip" data-react="Flagged" onclick="setLogReactionFilter('Flagged')">⚠️ Reaction Flagged</button>
+      </div>
+      <div id="mealLogList"></div>
+    </main>
+
+    <!-- 100 FIRST FOODS VIEW -->
+    <main id="view-foods" class="view">
+      <input type="text" id="foodSearch" class="search-box" placeholder="Search 100 starter foods..." oninput="renderFoodsView()" />
+      <div class="chips-scroll" id="foodCategoryFilters"></div>
+      <div id="foodsCountSummary" style="font-size:12px; color:var(--text-muted); font-weight:700; margin: 0 4px 10px;"></div>
+      <div class="foods-grid" id="foodsGrid"></div>
+    </main>
+
+    <!-- TOP 9 ALLERGENS VIEW -->
+    <main id="view-allergens" class="view">
+      <div class="card" style="background: linear-gradient(135deg, #E2F5F5, #FFF9F5); border-color: #C7EAEA;">
+        <div class="section-title" style="margin-bottom:6px;">Early Allergen Tracker</div>
+        <p style="margin:0; font-size:12.5px; color:var(--text-muted); line-height:1.45;">
+          Track 3 early exposures per Top 9 allergen. Tap <strong>+ Log</strong> on any allergen to record an exposure and monitor reactions. Always follow your pediatrician's guidance.
+        </p>
+      </div>
+      <div id="allergensList"></div>
+    </main>
+
+    <!-- SETTINGS & BACKUP VIEW -->
+    <main id="view-settings" class="view">
+      <div class="card">
+        <div class="section-title">Baby Profile</div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label">Baby's Name (Optional)</label>
+          <input type="text" id="babyNameInput" class="form-input" placeholder="e.g., Leo" oninput="saveProfile()" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Solids Start Date</label>
+          <input type="date" id="startDateInput" class="form-input" onchange="saveProfile()" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Export & Backup</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Pediatrician CSV Export</div>
+            <div class="setting-desc">Download all logged meals, allergens & reactions</div>
+          </div>
+          <button class="btn btn-soft" onclick="exportCSV()">Export CSV</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">JSON Backup</div>
+            <div class="setting-desc">Save a full backup file to your device</div>
+          </div>
+          <button class="btn btn-outline" onclick="exportJSON()">Backup</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Restore from JSON</div>
+            <div class="setting-desc">Import a previously saved backup file</div>
+          </div>
+          <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">Restore</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Data Management</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Load Sample Data</div>
+            <div class="setting-desc">Add example meals to test the app</div>
+          </div>
+          <button class="btn btn-soft" onclick="loadSampleData()">Load Sample</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Reset All Data</div>
+            <div class="setting-desc">Clear all logged meals and start fresh</div>
+          </div>
+          <button class="btn btn-danger" onclick="resetAllData()">Reset</button>
+        </div>
+      </div>
+
+      <p style="text-align:center; font-size:11.5px; color:var(--text-muted); margin-top:10px;">
+        FirstBites stores all data locally on your device.<br />No account or internet required.
+      </p>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+        <span class="nav-icon">🏠</span><span>Home</span>
+      </button>
+      <button class="nav-item" data-tab="log" onclick="switchTab('log')">
+        <span class="nav-icon">📖</span><span>Log</span>
+      </button>
+      <button class="nav-item" data-tab="foods" onclick="switchTab('foods')">
+        <span class="nav-icon">🥦</span><span>100 Foods</span>
+      </button>
+      <button class="nav-item" data-tab="allergens" onclick="switchTab('allergens')">
+        <span class="nav-icon">🛡️</span><span>Allergens</span>
+      </button>
+      <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
+        <span class="nav-icon">⚙️</span><span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ADD / EDIT MEAL MODAL -->
+  <div id="mealModal" class="modal-overlay" onclick="handleModalBackdrop(event)">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modalTitle">Log a Meal</h2>
+        <button class="close-btn" onclick="closeMealModal()">✕</button>
+      </div>
+
+      <input type="hidden" id="editMealId" />
+
+      <div class="form-group">
+        <label class="form-label">Food Name</label>
+        <input type="text" id="foodNameInput" class="form-input" placeholder="e.g., Avocado, Oatmeal, Peanut Butter..." autocomplete="off" oninput="onFoodNameInput()" onfocus="onFoodNameInput()" />
+        <div id="autocompleteList" class="autocomplete-list"></div>
+      </div>
+
+      <div class="form-row-2 form-group">
+        <div>
+          <label class="form-label">Date</label>
+          <input type="date" id="mealDateInput" class="form-input" />
+        </div>
+        <div>
+          <label class="form-label">Time</label>
+          <input type="time" id="mealTimeInput" class="form-input" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Meal Type</label>
+        <div class="chip-group" id="mealTypeChips"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Preparation Style</label>
+        <div class="chip-group" id="prepStyleChips"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">How did baby like it?</label>
+        <div class="enjoy-grid" id="enjoymentGrid"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Top 9 Allergens (Auto-detected)</label>
+        <div class="chip-group" id="allergenChips"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Reaction Tracking</label>
+        <div class="chip-group" id="reactionChips"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Notes (Optional)</label>
+        <textarea id="mealNotesInput" class="form-textarea" rows="2" placeholder="Mixed with breastmilk/formula, amount eaten, funny faces..."></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:16px;">
+        <button id="deleteMealBtn" class="btn btn-danger" style="display:none;" onclick="deleteCurrentMeal()">Delete</button>
+        <button class="btn btn-primary btn-full" onclick="saveMeal()">Save Meal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================
+    // 100 FIRST FOODS LIBRARY
+    // =========================================================
+    const HUNDRED_FOODS = [
+      // Fruits (24)
+      { name: "Avocado", category: "Fruits", emoji: "🥑", allergens: [] },
+      { name: "Banana", category: "Fruits", emoji: "🍌", allergens: [] },
+      { name: "Apple", category: "Fruits", emoji: "🍎", allergens: [] },
+      { name: "Pear", category: "Fruits", emoji: "🍐", allergens: [] },
+      { name: "Peach", category: "Fruits", emoji: "🍑", allergens: [] },
+      { name: "Mango", category: "Fruits", emoji: "🥭", allergens: [] },
+      { name: "Blueberry", category: "Fruits", emoji: "🫐", allergens: [] },
+      { name: "Strawberry", category: "Fruits", emoji: "🍓", allergens: [] },
+      { name: "Raspberry", category: "Fruits", emoji: "🍓", allergens: [] },
+      { name: "Blackberry", category: "Fruits", emoji: "🫐", allergens: [] },
+      { name: "Watermelon", category: "Fruits", emoji: "🍉", allergens: [] },
+      { name: "Cantaloupe", category: "Fruits", emoji: "🍈", allergens: [] },
+      { name: "Plum", category: "Fruits", emoji: "🍑", allergens: [] },
+      { name: "Prune", category: "Fruits", emoji: "🟣", allergens: [] },
+      { name: "Kiwi", category: "Fruits", emoji: "🥝", allergens: [] },
+      { name: "Orange", category: "Fruits", emoji: "🍊", allergens: [] },
+      { name: "Pineapple", category: "Fruits", emoji: "🍍", allergens: [] },
+      { name: "Papaya", category: "Fruits", emoji: "🥭", allergens: [] },
+      { name: "Apricot", category: "Fruits", emoji: "🍑", allergens: [] },
+      { name: "Cherry", category: "Fruits", emoji: "🍒", allergens: [] },
+      { name: "Grape (quartered)", category: "Fruits", emoji: "🍇", allergens: [] },
+      { name: "Dragonfruit", category: "Fruits", emoji: "🐉", allergens: [] },
+      { name: "Fig", category: "Fruits", emoji: "🫐", allergens: [] },
+      { name: "Coconut", category: "Fruits", emoji: "🥥", allergens: [] },
+
+      // Vegetables (26)
+      { name: "Sweet Potato", category: "Veggies", emoji: "🍠", allergens: [] },
+      { name: "Butternut Squash", category: "Veggies", emoji: "🎃", allergens: [] },
+      { name: "Carrot", category: "Veggies", emoji: "🥕", allergens: [] },
+      { name: "Peas", category: "Veggies", emoji: "🟢", allergens: [] },
+      { name: "Broccoli", category: "Veggies", emoji: "🥦", allergens: [] },
+      { name: "Cauliflower", category: "Veggies", emoji: "🥦", allergens: [] },
+      { name: "Zucchini", category: "Veggies", emoji: "🥒", allergens: [] },
+      { name: "Spinach", category: "Veggies", emoji: "🥬", allergens: [] },
+      { name: "Green Beans", category: "Veggies", emoji: "🫛", allergens: [] },
+      { name: "Pumpkin", category: "Veggies", emoji: "🎃", allergens: [] },
+      { name: "Asparagus", category: "Veggies", emoji: "🥦", allergens: [] },
+      { name: "Bell Pepper", category: "Veggies", emoji: "🫑", allergens: [] },
+      { name: "Tomato", category: "Veggies", emoji: "🍅", allergens: [] },
+      { name: "Cucumber", category: "Veggies", emoji: "🥒", allergens: [] },
+      { name: "Potato", category: "Veggies", emoji: "🥔", allergens: [] },
+      { name: "Beets", category: "Veggies", emoji: "🟣", allergens: [] },
+      { name: "Kale", category: "Veggies", emoji: "🥬", allergens: [] },
+      { name: "Corn", category: "Veggies", emoji: "🌽", allergens: [] },
+      { name: "Mushroom", category: "Veggies", emoji: "🍄", allergens: [] },
+      { name: "Eggplant", category: "Veggies", emoji: "🍆", allergens: [] },
+      { name: "Brussels Sprouts", category: "Veggies", emoji: "🥬", allergens: [] },
+      { name: "Parsnip", category: "Veggies", emoji: "🥕", allergens: [] },
+      { name: "Acorn Squash", category: "Veggies", emoji: "🎃", allergens: [] },
+      { name: "Cabbage", category: "Veggies", emoji: "🥬", allergens: [] },
+      { name: "Onion (cooked)", category: "Veggies", emoji: "🧅", allergens: [] },
+      { name: "Garlic (cooked)", category: "Veggies", emoji: "🧄", allergens: [] },
+
+      // Proteins (18)
+      { name: "Egg", category: "Proteins", emoji: "🥚", allergens: ["Egg"] },
+      { name: "Chicken", category: "Proteins", emoji: "🍗", allergens: [] },
+      { name: "Turkey", category: "Proteins", emoji: "🦃", allergens: [] },
+      { name: "Beef", category: "Proteins", emoji: "🥩", allergens: [] },
+      { name: "Pork", category: "Proteins", emoji: "🍖", allergens: [] },
+      { name: "Lamb", category: "Proteins", emoji: "🍖", allergens: [] },
+      { name: "Salmon", category: "Proteins", emoji: "🐟", allergens: ["Fish"] },
+      { name: "Cod", category: "Proteins", emoji: "🐟", allergens: ["Fish"] },
+      { name: "Sardines", category: "Proteins", emoji: "🐟", allergens: ["Fish"] },
+      { name: "Tilapia", category: "Proteins", emoji: "🐟", allergens: ["Fish"] },
+      { name: "Tuna", category: "Proteins", emoji: "🐟", allergens: ["Fish"] },
+      { name: "Shrimp", category: "Proteins", emoji: "🦐", allergens: ["Shellfish"] },
+      { name: "Crab", category: "Proteins", emoji: "🦀", allergens: ["Shellfish"] },
+      { name: "Tofu", category: "Proteins", emoji: "🧈", allergens: ["Soy"] },
+      { name: "Edamame", category: "Proteins", emoji: "🫛", allergens: ["Soy"] },
+      { name: "Tempeh", category: "Proteins", emoji: "🧈", allergens: ["Soy"] },
+      { name: "Bone Broth", category: "Proteins", emoji: "🍲", allergens: [] },
+      { name: "Duck", category: "Proteins", emoji: "🦆", allergens: [] },
+
+      // Grains (12)
+      { name: "Oatmeal", category: "Grains", emoji: "🥣", allergens: [] },
+      { name: "Rice", category: "Grains", emoji: "🍚", allergens: [] },
+      { name: "Quinoa", category: "Grains", emoji: "🌾", allergens: [] },
+      { name: "Whole Wheat Toast", category: "Grains", emoji: "🍞", allergens: ["Wheat"] },
+      { name: "Pasta", category: "Grains", emoji: "🍝", allergens: ["Wheat"] },
+      { name: "Barley", category: "Grains", emoji: "🌾", allergens: [] },
+      { name: "Couscous", category: "Grains", emoji: "🌾", allergens: ["Wheat"] },
+      { name: "Polenta", category: "Grains", emoji: "🌽", allergens: [] },
+      { name: "Millet", category: "Grains", emoji: "🌾", allergens: [] },
+      { name: "Farro", category: "Grains", emoji: "🌾", allergens: ["Wheat"] },
+      { name: "Buckwheat", category: "Grains", emoji: "🥞", allergens: [] },
+      { name: "Tortilla", category: "Grains", emoji: "🫓", allergens: ["Wheat"] },
+
+      // Dairy (7)
+      { name: "Plain Whole Yogurt", category: "Dairy", emoji: "🥛", allergens: ["Milk"] },
+      { name: "Greek Yogurt", category: "Dairy", emoji: "🥛", allergens: ["Milk"] },
+      { name: "Cottage Cheese", category: "Dairy", emoji: "🧀", allergens: ["Milk"] },
+      { name: "Ricotta Cheese", category: "Dairy", emoji: "🧀", allergens: ["Milk"] },
+      { name: "Mozzarella", category: "Dairy", emoji: "🧀", allergens: ["Milk"] },
+      { name: "Cheddar Cheese", category: "Dairy", emoji: "🧀", allergens: ["Milk"] },
+      { name: "Butter / Ghee", category: "Dairy", emoji: "🧈", allergens: ["Milk"] },
+
+      // Legumes, Nuts & Seeds (13)
+      { name: "Peanut Butter (thinned)", category: "Nuts & Legumes", emoji: "🥜", allergens: ["Peanut"] },
+      { name: "Almond Butter (thinned)", category: "Nuts & Legumes", emoji: "🌰", allergens: ["Tree Nut"] },
+      { name: "Cashew Butter (thinned)", category: "Nuts & Legumes", emoji: "🌰", allergens: ["Tree Nut"] },
+      { name: "Walnut (finely ground)", category: "Nuts & Legumes", emoji: "🌰", allergens: ["Tree Nut"] },
+      { name: "Tahini (Sesame)", category: "Nuts & Legumes", emoji: "🥣", allergens: ["Sesame"] },
+      { name: "Hummus", category: "Nuts & Legumes", emoji: "🥣", allergens: ["Sesame"] },
+      { name: "Lentils", category: "Nuts & Legumes", emoji: "🫘", allergens: [] },
+      { name: "Black Beans", category: "Nuts & Legumes", emoji: "🫘", allergens: [] },
+      { name: "Chickpeas", category: "Nuts & Legumes", emoji: "🫘", allergens: [] },
+      { name: "Kidney Beans", category: "Nuts & Legumes", emoji: "🫘", allergens: [] },
+      { name: "Chia Seeds (soaked)", category: "Nuts & Legumes", emoji: "🌱", allergens: [] },
+      { name: "Hemp Hearts", category: "Nuts & Legumes", emoji: "🌱", allergens: [] },
+      { name: "Ground Flaxseed", category: "Nuts & Legumes", emoji: "🌱", allergens: [] }
+    ];
+
+    const TOP_9_ALLERGENS = [
+      { id: "Peanut", label: "Peanut", icon: "🥜", sampleFood: "Peanut Butter (thinned)", keywords: ["peanut", "bamba"] },
+      { id: "Egg", label: "Egg", icon: "🥚", sampleFood: "Egg", keywords: ["egg", "omelet", "frittata"] },
+      { id: "Milk", label: "Milk / Dairy", icon: "🥛", sampleFood: "Plain Whole Yogurt", keywords: ["milk", "yogurt", "cheese", "butter", "ghee", "ricotta", "mozzarella", "cheddar", "kefir", "cream"] },
+      { id: "Tree Nut", label: "Tree Nut", icon: "🌰", sampleFood: "Almond Butter (thinned)", keywords: ["almond", "cashew", "walnut", "pecan", "pistachio", "hazelnut", "macadamia", "brazil nut", "pine nut", "tree nut"] },
+      { id: "Soy", label: "Soy", icon: "🫛", sampleFood: "Tofu", keywords: ["soy", "tofu", "edamame", "tempeh", "miso"] },
+      { id: "Wheat", label: "Wheat", icon: "🌾", sampleFood: "Whole Wheat Toast", keywords: ["wheat", "bread", "toast", "pasta", "couscous", "farro", "tortilla", "cracker", "pancake", "muffin", "noodle"] },
+      { id: "Sesame", label: "Sesame", icon: "🥣", sampleFood: "Tahini (Sesame)", keywords: ["sesame", "tahini", "hummus"] },
+      { id: "Fish", label: "Fish", icon: "🐟", sampleFood: "Salmon", keywords: ["salmon", "cod", "tuna", "tilapia", "sardine", "trout", "halibut", "fish", "mackerel"] },
+      { id: "Shellfish", label: "Shellfish", icon: "🦐", sampleFood: "Shrimp", keywords: ["shrimp", "crab", "lobster", "clam", "mussel", "oyster", "scallop", "shellfish", "prawn"] }
+    ];
+
+    const MEAL_TYPES = ["Breakfast", "Lunch", "Dinner", "Snack"];
+    const PREP_STYLES = ["Puree", "Mashed", "Steamed / Soft", "Finger Food (BLW)", "Mixed", "Fresh / Raw"];
+    const ENJOYMENTS = [
+      { id: "loved", emoji: "😍", label: "Loved" },
+      { id: "liked", emoji: "😊", label: "Liked" },
+      { id: "neutral", emoji: "😐", label: "Neutral" },
+      { id: "disliked", emoji: "😖", label: "Disliked" },
+      { id: "refused", emoji: "🙅", label: "Refused" }
+    ];
+    const REACTIONS = ["None", "Mild Rash / Hives", "Mouth Redness", "Spit-up / Tummy", "Fussiness", "Other"];
+
+    // =========================================================
+    // STATE & STORAGE
+    // =========================================================
+    const STORAGE_KEY = "firstbites_data_v1";
+    let state = {
+      profile: { babyName: "", startDate: "" },
+      meals: []
+    };
+
+    let currentTab = "home";
+    let logMealFilter = "All";
+    let logReactionFilter = "All";
+    let foodCatFilter = "All";
+
+    // Modal temp selections
+    let modalState = {
+      mealType: "Breakfast",
+      prepStyle: "Puree",
+      enjoyment: "liked",
+      allergens: [],
+      reaction: "None"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.profile = parsed.profile || { babyName: "", startDate: "" };
+          state.meals = Array.isArray(parsed.meals) ? parsed.meals : [];
+        }
+      } catch (e) {
+        console.error("Failed to load storage", e);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // =========================================================
+    // NAVIGATION & RENDERING
+    // =========================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + tab).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function renderAll() {
+      updateHeader();
+      renderHomeView();
+      renderLogView();
+      renderFoodsView();
+      renderAllergensView();
+      renderSettingsView();
+    }
+
+    function renderCurrentView() {
+      updateHeader();
+      if (currentTab === "home") renderHomeView();
+      if (currentTab === "log") renderLogView();
+      if (currentTab === "foods") renderFoodsView();
+      if (currentTab === "allergens") renderAllergensView();
+      if (currentTab === "settings") renderSettingsView();
+    }
+
+    function updateHeader() {
+      const name = (state.profile.babyName || "").trim();
+      document.getElementById("appTitle").textContent = name ? `${name}'s FirstBites` : "FirstBites";
+    }
+
+    function normalizeFood(str) {
+      return (str || "").trim().toLowerCase();
+    }
+
+    function getFoodMeta(name) {
+      const norm = normalizeFood(name);
+      return HUNDRED_FOODS.find(f => f.name.toLowerCase() === norm) || null;
+    }
+
+    function getEnjoymentObj(id) {
+      return ENJOYMENTS.find(e => e.id === id) || ENJOYMENTS[2];
+    }
+
+    // ---- HOME VIEW ----
+    function renderHomeView() {
+      const meals = state.meals;
+      document.getElementById("homeEmptyBanner").style.display = meals.length === 0 ? "block" : "none";
+
+      // 100 Foods Progress
+      const triedSet = new Set();
+      const hundredNorms = new Set(HUNDRED_FOODS.map(f => f.name.toLowerCase()));
+      meals.forEach(m => {
+        const n = normalizeFood(m.foodName);
+        if (hundredNorms.has(n)) triedSet.add(n);
+      });
+      const triedCount = triedSet.size;
+      const pctFoods = Math.round((triedCount / 100) * 100);
+      document.getElementById("foodsTriedCount").textContent = triedCount;
+      document.getElementById("foodsPercentSub").textContent = `${pctFoods}% explored`;
+      const circ = 251.2;
+      document.getElementById("ringFoods").style.strokeDashoffset = circ - (circ * (triedCount / 100));
+
+      // Top 9 Allergens Progress
+      const allergenIntroduced = new Set();
+      meals.forEach(m => {
+        (m.allergens || []).forEach(a => allergenIntroduced.add(a));
+      });
+      const allgCount = allergenIntroduced.size;
+      document.getElementById("allergensDoneCount").textContent = allgCount;
+      document.getElementById("allergensSub").textContent = allgCount === 9 ? "All 9 introduced!" : `${9 - allgCount} remaining`;
+      document.getElementById("ringAllergens").style.strokeDashoffset = circ - (circ * (allgCount / 9));
+
+      // Quick Stats
+      document.getElementById("statMeals").textContent = meals.length;
+      const latestByFood = {};
+      const sortedAsc = [...meals].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      sortedAsc.forEach(m => { latestByFood[normalizeFood(m.foodName)] = m.enjoyment; });
+      let favs = 0, tryAgain = 0;
+      Object.values(latestByFood).forEach(e => {
+        if (e === "loved") favs++;
+        if (e === "disliked" || e === "refused") tryAgain++;
+      });
+      document.getElementById("statFavorites").textContent = favs;
+      document.getElementById("statTryAgain").textContent = tryAgain;
+
+      // Recent Meals
+      const recentContainer = document.getElementById("homeRecentMeals");
+      const recent = [...meals].sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)).slice(0, 4);
+      if (recent.length === 0) {
+        recentContainer.innerHTML = `<p style="margin:6px 0 2px; font-size:13px; color:var(--text-muted); text-align:center;">No meals logged yet. Tap <strong>+ Log Meal</strong> to add your first!</p>`;
+      } else {
+        recentContainer.innerHTML = recent.map(m => renderMealCardHTML(m, true)).join("");
+      }
+    }
+
+    function renderMealCardHTML(m, showDate = false) {
+      const meta = getFoodMeta(m.foodName);
+      const emo = meta ? meta.emoji : "🥄";
+      const enjoy = getEnjoymentObj(m.enjoyment);
+      const hasReaction = m.reaction && m.reaction !== "None";
+      const timeDisplay = showDate ? `${formatShortDate(m.date)} · ${formatTime12(m.time)}` : formatTime12(m.time);
+
+      const allergenPills = (m.allergens || []).map(a => `<span class="pill pill-allergen">🛡️ ${escapeHTML(a)}</span>`).join("");
+      const reactionPill = hasReaction ? `<span class="pill pill-reaction">⚠️ ${escapeHTML(m.reaction)}</span>` : "";
+
+      return `
+        <div class="meal-item" onclick="openMealModal('${m.id}')">
+          <div class="meal-emoji">${emo}</div>
+          <div class="meal-body">
+            <div class="meal-top">
+              <div class="meal-name">${escapeHTML(m.foodName)}</div>
+              <div class="meal-time">${timeDisplay}</div>
+            </div>
+            <div class="meal-meta">
+              <span class="pill">${escapeHTML(m.mealType)}</span>
+              <span class="pill">${escapeHTML(m.prepStyle)}</span>
+              <span class="pill">${enjoy.emoji} ${enjoy.label}</span>
+              ${allergenPills}
+              ${reactionPill}
+            </div>
+            ${m.notes ? `<div class="meal-notes">${escapeHTML(m.notes)}</div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    // ---- MEAL LOG VIEW ----
+    function setLogMealFilter(val) {
+      logMealFilter = val;
+      document.querySelectorAll("#logMealFilters .filter-chip").forEach(c => c.classList.toggle("active", c.dataset.meal === val));
+      renderLogView();
+    }
+
+    function setLogReactionFilter(val) {
+      logReactionFilter = val;
+      document.querySelectorAll("#logReactionFilters .filter-chip").forEach(c => c.classList.toggle("active", c.dataset.react === val));
+      renderLogView();
+    }
+
+    function renderLogView() {
+      const container = document.getElementById("mealLogList");
+      let filtered = [...state.meals];
+      if (logMealFilter !== "All") {
+        filtered = filtered.filter(m => m.mealType === logMealFilter);
+      }
+      if (logReactionFilter === "None") {
+        filtered = filtered.filter(m => !m.reaction || m.reaction === "None");
+      } else if (logReactionFilter === "Flagged") {
+        filtered = filtered.filter(m => m.reaction && m.reaction !== "None");
+      }
+
+      filtered.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; padding:28px 16px; color:var(--text-muted); font-size:13.5px;">No meals match this filter yet.</div>`;
+        return;
+      }
+
+      const groups = {};
+      filtered.forEach(m => {
+        if (!groups[m.date]) groups[m.date] = [];
+        groups[m.date].push(m);
+      });
+
+      let html = "";
+      Object.keys(groups).sort((a, b) => b.localeCompare(a)).forEach(dateKey => {
+        html += `<div class="meal-date-header">${formatGroupDate(dateKey)}</div>`;
+        html += groups[dateKey].map(m => renderMealCardHTML(m, false)).join("");
+      });
+      container.innerHTML = html;
+    }
+
+    // ---- 100 FIRST FOODS VIEW ----
+    function renderFoodCategories() {
+      const cats = ["All", "Untried", "Tried", "Fruits", "Veggies", "Proteins", "Grains", "Dairy", "Nuts & Legumes"];
+      document.getElementById("foodCategoryFilters").innerHTML = cats.map(c =>
+        `<button class="filter-chip ${foodCatFilter === c ? "active" : ""}" onclick="setFoodCatFilter('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function setFoodCatFilter(cat) {
+      foodCatFilter = cat;
+      renderFoodCategories();
+      renderFoodsView();
+    }
+
+    function renderFoodsView() {
+      renderFoodCategories();
+      const query = (document.getElementById("foodSearch").value || "").trim().toLowerCase();
+
+      // Compute offer counts and latest enjoyment
+      const stats = {};
+      const sortedAsc = [...state.meals].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      sortedAsc.forEach(m => {
+        const key = normalizeFood(m.foodName);
+        if (!stats[key]) stats[key] = { count: 0, enjoyment: null };
+        stats[key].count += 1;
+        stats[key].enjoyment = m.enjoyment;
+      });
+
+      let list = HUNDRED_FOODS.filter(f => {
+        const key = f.name.toLowerCase();
+        const tried = !!stats[key];
+        if (query && !key.includes(query) && !f.category.toLowerCase().includes(query)) return false;
+        if (foodCatFilter === "Tried" && !tried) return false;
+        if (foodCatFilter === "Untried" && tried) return false;
+        if (!["All", "Tried", "Untried"].includes(foodCatFilter) && f.category !== foodCatFilter) return false;
+        return true;
+      });
+
+      const totalTried = HUNDRED_FOODS.filter(f => !!stats[f.name.toLowerCase()]).length;
+      document.getElementById("foodsCountSummary").textContent = `Showing ${list.length} foods · ${totalTried} of 100 tried (tap any food to log)`;
+
+      document.getElementById("foodsGrid").innerHTML = list.map(f => {
+        const st = stats[f.name.toLowerCase()];
+        const tried = !!st;
+        const enjoyEmo = tried ? getEnjoymentObj(st.enjoyment).emoji : "";
+        const allergenTag = f.allergens.length > 0 ? `<span class="pill pill-allergen" style="font-size:9.5px; padding:2px 6px;">${f.allergens[0]}</span>` : "";
+
+        return `
+          <div class="food-tile ${tried ? "tried" : ""}" onclick="openMealModalPrefilled('${escapeJS(f.name)}')">
+            <div class="food-tile-top">
+              <div class="food-tile-name">${escapeHTML(f.name)}</div>
+              <div class="food-tile-emoji">${tried ? enjoyEmo : f.emoji}</div>
+            </div>
+            <div class="food-tile-bottom">
+              <span class="food-cat">${f.category}</span>
+              <div style="display:flex; gap:4px; align-items:center;">
+                ${allergenTag}
+                ${tried ? `<span class="count-badge">${st.count}x</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---- TOP 9 ALLERGENS VIEW ----
+    function renderAllergensView() {
+      const container = document.getElementById("allergensList");
+      container.innerHTML = TOP_9_ALLERGENS.map(al => {
+        const exposures = state.meals.filter(m => (m.allergens || []).includes(al.id));
+        const count = exposures.length;
+        const flagged = exposures.some(m => m.reaction && m.reaction !== "None");
+
+        let badge = `<span class="pill">Not Started</span>`;
+        if (flagged) badge = `<span class="pill pill-reaction">⚠️ Reaction Flagged</span>`;
+        else if (count >= 3) badge = `<span class="pill pill-ok">✅ Established</span>`;
+        else if (count > 0) badge = `<span class="pill pill-allergen">In Progress</span>`;
+
+        const segs = [0, 1, 2].map(i => {
+          let cls = "exp-seg";
+          if (i < count) cls += flagged ? " flagged" : " filled";
+          return `<div class="${cls}"></div>`;
+        }).join("");
+
+        return `
+          <div class="allergen-card">
+            <div class="allergen-top">
+              <div class="allergen-info">
+                <div class="allergen-icon">${al.icon}</div>
+                <div>
+                  <div class="allergen-name">${al.label}</div>
+                  <div class="allergen-sub">${badge}</div>
+                </div>
+              </div>
+              <button class="btn btn-soft" style="padding:7px 12px;" onclick="openMealModalForAllergen('${al.id}', '${escapeJS(al.sampleFood)}')">＋ Log</button>
+            </div>
+            <div class="exposure-bar-row">
+              <div class="exposure-dots">${segs}</div>
+              <div class="exp-text">${Math.min(count, 3)}/3 ${count > 3 ? `(${count} total)` : "exposures"}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---- SETTINGS VIEW ----
+    function renderSettingsView() {
+      document.getElementById("babyNameInput").value = state.profile.babyName || "";
+      document.getElementById("startDateInput").value = state.profile.startDate || "";
+    }
+
+    function saveProfile() {
+      state.profile.babyName = document.getElementById("babyNameInput").value;
+      state.profile.startDate = document.getElementById("startDateInput").value;
+      saveState();
+      updateHeader();
+    }
+
+    // =========================================================
+    // ADD / EDIT MEAL MODAL
+    // =========================================================
+    function openMealModal(editId = null) {
+      document.getElementById("editMealId").value = editId || "";
+      document.getElementById("deleteMealBtn").style.display = editId ? "inline-flex" : "none";
+      document.getElementById("modalTitle").textContent = editId ? "Edit Meal" : "Log a Meal";
+      document.getElementById("autocompleteList").classList.remove("show");
+
+      if (editId) {
+        const meal = state.meals.find(m => m.id === editId);
+        if (!meal) return;
+        document.getElementById("foodNameInput").value = meal.foodName;
+        document.getElementById("mealDateInput").value = meal.date;
+        document.getElementById("mealTimeInput").value = meal.time;
+        document.getElementById("mealNotesInput").value = meal.notes || "";
+        modalState = {
+          mealType: meal.mealType || "Breakfast",
+          prepStyle: meal.prepStyle || "Puree",
+          enjoyment: meal.enjoyment || "liked",
+          allergens: [...(meal.allergens || [])],
+          reaction: meal.reaction || "None"
+        };
+      } else {
+        const now = new Date();
+        const hr = now.getHours();
+        const defaultMeal = hr < 11 ? "Breakfast" : hr < 15 ? "Lunch" : hr < 17 ? "Snack" : "Dinner";
+        document.getElementById("foodNameInput").value = "";
+        document.getElementById("mealDateInput").value = toLocalDateInput(now);
+        document.getElementById("mealTimeInput").value = toLocalTimeInput(now);
+        document.getElementById("mealNotesInput").value = "";
+        modalState = {
+          mealType: defaultMeal,
+          prepStyle: "Puree",
+          enjoyment: "liked",
+          allergens: [],
+          reaction: "None"
+        };
+      }
+
+      renderModalChips();
+      document.getElementById("mealModal").classList.add("open");
+    }
+
+    function openMealModalPrefilled(foodName) {
+      openMealModal(null);
+      document.getElementById("foodNameInput").value = foodName;
+      autoDetectAllergens(foodName);
+      renderModalChips();
+    }
+
+    function openMealModalForAllergen(allergenId, suggestedFood) {
+      openMealModal(null);
+      document.getElementById("foodNameInput").value = suggestedFood;
+      modalState.allergens = [allergenId];
+      renderModalChips();
+    }
+
+    function closeMealModal() {
+      document.getElementById("mealModal").classList.remove("open");
+    }
+
+    function handleModalBackdrop(e) {
+      if (e.target.id === "mealModal") closeMealModal();
+    }
+
+    function renderModalChips() {
+      document.getElementById("mealTypeChips").innerHTML = MEAL_TYPES.map(t =>
+        `<button type="button" class="choice-chip ${modalState.mealType === t ? "selected" : ""}" onclick="selectModalField('mealType', '${t}')">${t}</button>`
+      ).join("");
+
+      document.getElementById("prepStyleChips").innerHTML = PREP_STYLES.map(p =>
+        `<button type="button" class="choice-chip ${modalState.prepStyle === p ? "selected" : ""}" onclick="selectModalField('prepStyle', '${p}')">${p}</button>`
+      ).join("");
+
+      document.getElementById("enjoymentGrid").innerHTML = ENJOYMENTS.map(e =>
+        `<button type="button" class="enjoy-btn ${modalState.enjoyment === e.id ? "selected" : ""}" onclick="selectModalField('enjoyment', '${e.id}')">
+          <span class="emo">${e.emoji}</span><span>${e.label}</span>
+        </button>`
+      ).join("");
+
+      document.getElementById("allergenChips").innerHTML = TOP_9_ALLERGENS.map(a => {
+        const active = modalState.allergens.includes(a.id);
+        return `<button type="button" class="choice-chip ${active ? "allergen-selected" : ""}" onclick="toggleModalAllergen('${a.id}')">${a.icon} ${a.id}</button>`;
+      }).join("");
+
+      document.getElementById("reactionChips").innerHTML = REACTIONS.map(r => {
+        const active = modalState.reaction === r;
+        const cls = active ? (r === "None" ? "selected" : "reaction-selected") : "";
+        return `<button type="button" class="choice-chip ${cls}" onclick="selectModalField('reaction', '${r}')">${r}</button>`;
+      }).join("");
+    }
+
+    function selectModalField(field, value) {
+      modalState[field] = value;
+      renderModalChips();
+    }
+
+    function toggleModalAllergen(id) {
+      if (modalState.allergens.includes(id)) {
+        modalState.allergens = modalState.allergens.filter(a => a !== id);
+      } else {
+        modalState.allergens.push(id);
+      }
+      renderModalChips();
+    }
+
+    function autoDetectAllergens(foodName) {
+      const lower = (foodName || "").toLowerCase();
+      const detected = new Set();
+
+      const exact = HUNDRED_FOODS.find(f => f.name.toLowerCase() === lower.trim());
+      if (exact) {
+        exact.allergens.forEach(a => detected.add(a));
+      } else {
+        TOP_9_ALLERGENS.forEach(al => {
+          if (al.keywords.some(kw => lower.includes(kw))) {
+            detected.add(al.id);
+          }
+        });
+      }
+      modalState.allergens = Array.from(detected);
+    }
+
+    function onFoodNameInput() {
+      const val = document.getElementById("foodNameInput").value;
+      autoDetectAllergens(val);
+      renderModalChips();
+
+      const listEl = document.getElementById("autocompleteList");
+      const q = val.trim().toLowerCase();
+      if (!q) {
+        listEl.classList.remove("show");
+        return;
+      }
+
+      const matches = HUNDRED_FOODS.filter(f => f.name.toLowerCase().includes(q)).slice(0, 8);
+      if (matches.length === 0) {
+        listEl.classList.remove("show");
+        return;
+      }
+
+      listEl.innerHTML = matches.map(f => `
+        <div class="auto-item" onclick="pickAutocomplete('${escapeJS(f.name)}')">
+          <span>${f.emoji} ${escapeHTML(f.name)}</span>
+          <span style="font-size:11px; color:var(--text-muted);">${f.category}</span>
+        </div>
+      `).join("");
+      listEl.classList.add("show");
+    }
+
+    function pickAutocomplete(name) {
+      document.getElementById("foodNameInput").value = name;
+      document.getElementById("autocompleteList").classList.remove("show");
+      autoDetectAllergens(name);
+      renderModalChips();
+    }
+
+    function saveMeal() {
+      const foodName = document.getElementById("foodNameInput").value.trim();
+      if (!foodName) {
+        showToast("Please enter a food name");
+        return;
+      }
+
+      const editId = document.getElementById("editMealId").value;
+      const mealObj = {
+        id: editId || "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        foodName,
+        date: document.getElementById("mealDateInput").value || toLocalDateInput(new Date()),
+        time: document.getElementById("mealTimeInput").value || "12:00",
+        mealType: modalState.mealType,
+        prepStyle: modalState.prepStyle,
+        enjoyment: modalState.enjoyment,
+        allergens: [...modalState.allergens],
+        reaction: modalState.reaction,
+        notes: document.getElementById("mealNotesInput").value.trim()
+      };
+
+      if (editId) {
+        const idx = state.meals.findIndex(m => m.id === editId);
+        if (idx !== -1) state.meals[idx] = mealObj;
+        showToast("Meal updated!");
+      } else {
+        state.meals.push(mealObj);
+        showToast(`Logged ${foodName}!`);
+      }
+
+      saveState();
+      closeMealModal();
+      renderAll();
+    }
+
+    function deleteCurrentMeal() {
+      const editId = document.getElementById("editMealId").value;
+      if (!editId) return;
+      if (!confirm("Delete this meal entry?")) return;
+      state.meals = state.meals.filter(m => m.id !== editId);
+      saveState();
+      closeMealModal();
+      renderAll();
+      showToast("Meal deleted");
+    }
+
+    // =========================================================
+    // EXPORT / IMPORT / SAMPLE / RESET
+    // =========================================================
+    function exportCSV() {
+      if (state.meals.length === 0) {
+        showToast("No meals to export yet");
+        return;
+      }
+      const headers = ["Date", "Time", "Meal Type", "Food", "Preparation", "Enjoyment", "Allergens", "Reaction", "Notes"];
+      const rows = [...state.meals]
+        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
+        .map(m => [
+          m.date,
+          m.time,
+          m.mealType,
+          m.foodName,
+          m.prepStyle,
+          getEnjoymentObj(m.enjoyment).label,
+          (m.allergens || []).join("; "),
+          m.reaction || "None",
+          m.notes || ""
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+
+      const csv = [headers.join(","), ...rows].join("\n");
+      downloadFile(csv, `firstbites-log-${toLocalDateInput(new Date())}.csv`, "text/csv;charset=utf-8;");
+      showToast("CSV exported!");
+    }
+
+    function exportJSON() {
+      const json = JSON.stringify(state, null, 2);
+      downloadFile(json, `firstbites-backup-${toLocalDateInput(new Date())}.json`, "application/json");
+      showToast("Backup downloaded!");
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.meals)) throw new Error("Invalid format");
+          state = {
+            profile: parsed.profile || { babyName: "", startDate: "" },
+            meals: parsed.meals
+          };
+          saveState();
+          renderAll();
+          showToast(`Restored ${state.meals.length} meals!`);
+        } catch (err) {
+          showToast("Invalid backup file");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function loadSampleData() {
+      const today = new Date();
+      const dayAgo = (n) => {
+        const d = new Date(today);
+        d.setDate(d.getDate() - n);
+        return toLocalDateInput(d);
+      };
+
+      const samples = [
+        { id: "s1", foodName: "Avocado", date: dayAgo(5), time: "09:30", mealType: "Breakfast", prepStyle: "Mashed", enjoyment: "loved", allergens: [], reaction: "None", notes: "Mashed with a splash of breastmilk. Big smiles!" },
+        { id: "s2", foodName: "Oatmeal", date: dayAgo(4), time: "09:15", mealType: "Breakfast", prepStyle: "Puree", enjoyment: "liked", allergens: [], reaction: "None", notes: "Iron-fortified baby oats." },
+        { id: "s3", foodName: "Peanut Butter (thinned)", date: dayAgo(4), time: "09:20", mealType: "Breakfast", prepStyle: "Mixed", enjoyment: "liked", allergens: ["Peanut"], reaction: "None", notes: "1/4 tsp smooth PB thinned in warm oatmeal. Exposure #1." },
+        { id: "s4", foodName: "Sweet Potato", date: dayAgo(3), time: "12:15", mealType: "Lunch", prepStyle: "Puree", enjoyment: "loved", allergens: [], reaction: "None", notes: "Ate the whole bowl!" },
+        { id: "s5", foodName: "Plain Whole Yogurt", date: dayAgo(2), time: "09:00", mealType: "Breakfast", prepStyle: "Fresh / Raw", enjoyment: "neutral", allergens: ["Milk"], reaction: "None", notes: "Funny sour face at first, then kept grabbing the spoon." },
+        { id: "s6", foodName: "Peanut Butter (thinned)", date: dayAgo(2), time: "09:05", mealType: "Breakfast", prepStyle: "Mixed", enjoyment: "liked", allergens: ["Peanut"], reaction: "None", notes: "Swirled into yogurt. Exposure #2." },
+        { id: "s7", foodName: "Broccoli", date: dayAgo(1), time: "12:30", mealType: "Lunch", prepStyle: "Steamed / Soft", enjoyment: "disliked", allergens: [], reaction: "None", notes: "Mostly squished it in his hands—will try again next week." },
+        { id: "s8", foodName: "Egg", date: dayAgo(1), time: "09:30", mealType: "Breakfast", prepStyle: "Finger Food (BLW)", enjoyment: "liked", allergens: ["Egg"], reaction: "None", notes: "Soft omelet strip, well cooked." },
+        { id: "s9", foodName: "Banana", date: dayAgo(0), time: "09:10", mealType: "Breakfast", prepStyle: "Mashed", enjoyment: "loved", allergens: [], reaction: "None", notes: "Instant favorite!" },
+        { id: "s10", foodName: "Peanut Butter (thinned)", date: dayAgo(0), time: "09:15", mealType: "Breakfast", prepStyle: "Mixed", enjoyment: "loved", allergens: ["Peanut"], reaction: "None", notes: "Mixed with mashed banana. Exposure #3 complete!" }
+      ];
+
+      state.meals = [...samples, ...state.meals.filter(m => !m.id.startsWith("s"))];
+      saveState();
+      renderAll();
+      showToast("Sample data loaded!");
+    }
+
+    function resetAllData() {
+      if (!confirm("Are you sure you want to delete all logged meals and reset FirstBites?")) return;
+      state = { profile: { babyName: "", startDate: "" }, meals: [] };
+      saveState();
+      renderAll();
+      showToast("All data reset");
+    }
+
+    // =========================================================
+    // HELPERS
+    // =========================================================
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function toLocalDateInput(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function toLocalTimeInput(d) {
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function formatTime12(timeStr) {
+      if (!timeStr) return "";
+      const [h, m] = timeStr.split(":").map(Number);
+      const ampm = h >= 12 ? "PM" : "AM";
+      const hr = h % 12 || 12;
+      return `${hr}:${String(m).padStart(2, "0")} ${ampm}`;
+    }
+
+    function formatShortDate(dateStr) {
+      if (!dateStr) return "";
+      const today = toLocalDateInput(new Date());
+      if (dateStr === today) return "Today";
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    }
+
+    function formatGroupDate(dateStr) {
+      const today = toLocalDateInput(new Date());
+      const yestDate = new Date();
+      yestDate.setDate(yestDate.getDate() - 1);
+      const yest = toLocalDateInput(yestDate);
+      if (dateStr === today) return "Today";
+      if (dateStr === yest) return "Yesterday";
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    }
+
+    function escapeHTML(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+    }
+
+    function escapeJS(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    // Close autocomplete when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".form-group")) {
+        document.getElementById("autocompleteList").classList.remove("show");
+      }
+    });
+
+    // Init
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
