@@ -3,36 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#F5F4EF" />
+  <meta name="theme-color" content="#F7F7F8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="FirstBites" />
-  <title>FirstBites — Field Guide</title>
+  <title>FirstBites</title>
   <style>
     :root {
-      --bg: #F5F4EF;
-      --dot: #D8D6CE;
+      --bg: #F7F7F8;
       --surface: #FFFFFF;
-      --surface-alt: #ECEAE2;
-      --ink: #141416;
-      --ink-muted: #57565C;
-      --accent: #CCFF00;       /* Acid Lime */
-      --accent-dark: #A6D600;
-      --cobalt: #2563EB;       /* Electric Cobalt */
-      --cobalt-soft: #DBEAFE;
-      --marigold: #FACC15;     /* Allergen Yellow */
-      --marigold-soft: #FEF9C3;
-      --vermilion: #EF4444;    /* Reaction Red */
-      --vermilion-soft: #FEE2E2;
-      --emerald: #10B981;      /* Completed Green */
-      --emerald-soft: #D1FAE5;
-      --border-w: 2px;
-      --shadow: 4px 4px 0px #141416;
-      --shadow-sm: 2px 2px 0px #141416;
-      --radius: 8px;
+      --surface-subtle: #F2F3F5;
+      --ink: #111315;
+      --ink-secondary: #686E78;
+      --ink-tertiary: #9AA0AA;
+      --border: #E8EAEE;
+      --border-strong: #D5D9E0;
+
+      /* Calm, refined accents */
+      --accent: #111315;
+      --accent-hover: #272A30;
+      --sage: #256D4B;
+      --sage-bg: #ECF6F1;
+      --sage-border: #CBE7D9;
+      --amber: #A15C07;
+      --amber-bg: #FDF6E9;
+      --rose: #C2304A;
+      --rose-bg: #FDF0F2;
+
+      --shadow-sm: 0 1px 2px rgba(17, 19, 21, 0.04);
+      --shadow-md: 0 4px 20px rgba(17, 19, 21, 0.045), 0 1px 3px rgba(17, 19, 21, 0.03);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
       --nav-height: 68px;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     * {
@@ -43,17 +47,21 @@
     html, body {
       margin: 0;
       padding: 0;
-      font-family: var(--font-sans);
+      font-family: var(--font);
       background-color: var(--bg);
-      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-      background-size: 16px 16px;
       color: var(--ink);
       min-height: 100vh;
       overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
     }
 
     .app-shell {
-      max-width: 520px;
+      max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
       padding-bottom: calc(var(--nav-height) + 32px + env(safe-area-inset-bottom));
@@ -65,87 +73,64 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--bg);
-      padding: 12px 16px;
+      background: rgba(247, 247, 248, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 16px 20px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 2px solid var(--ink);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      background: var(--accent);
-      border: 2px solid var(--ink);
-      border-radius: 6px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-weight: 900;
-      font-size: 15px;
-      letter-spacing: -1px;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 17px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      line-height: 1.1;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.45px;
+      color: var(--ink);
+      line-height: 1.15;
     }
 
     .brand p {
       margin: 2px 0 0;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-weight: 500;
     }
 
     .header-add-btn {
-      background: var(--ink);
-      color: var(--accent);
-      border: 2px solid var(--ink);
-      border-radius: 6px;
-      padding: 8px 12px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      transition: background 0.15s ease, transform 0.12s ease;
     }
 
     .header-add-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0 0 0 var(--ink);
+      transform: scale(0.96);
+      background: var(--surface-subtle);
     }
 
     /* Views */
     .view {
       display: none;
-      padding: 16px;
+      padding: 8px 20px 16px;
     }
 
     .view.active {
       display: block;
-      animation: snapIn 0.14s ease-out;
+      animation: fadeUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes snapIn {
+    @keyframes fadeUp {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
@@ -153,103 +138,101 @@
     /* Cards */
     .card {
       background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: var(--radius);
-      padding: 15px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
     }
 
-    .section-title {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin: 0 0 12px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--ink);
+    .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin: 0 0 14px;
     }
 
-    .link-btn {
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.15px;
+      margin: 0;
+    }
+
+    .text-btn {
       background: none;
       border: none;
-      font-family: var(--font-mono);
-      color: var(--cobalt);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
-      padding: 0;
-      text-decoration: underline;
+      padding: 2px 0;
+      transition: color 0.15s ease;
     }
+
+    .text-btn:hover { color: var(--ink); }
 
     /* Focus Hero Card */
     .focus-card {
       background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: var(--radius);
-      box-shadow: 5px 5px 0px var(--ink);
-      margin-bottom: 18px;
-      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 20px 18px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
     }
 
-    .focus-banner {
-      background: var(--accent);
-      border-bottom: 2px solid var(--ink);
-      padding: 8px 14px;
+    .focus-eyebrow-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      margin-bottom: 18px;
     }
 
-    .focus-banner.pinned {
-      background: var(--cobalt);
-      color: #FFFFFF;
+    .status-dot-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      letter-spacing: -0.1px;
     }
 
-    .focus-badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
     }
 
-    .focus-step-text {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      opacity: 0.85;
+    .status-dot.pinned {
+      background: var(--ink);
     }
 
-    .focus-inner {
-      padding: 16px;
+    .focus-hint {
+      font-size: 12px;
+      color: var(--ink-tertiary);
+      font-weight: 500;
     }
 
     .focus-main {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
     .focus-emoji {
-      width: 62px;
-      height: 62px;
-      border-radius: 8px;
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
       background: var(--bg);
-      border: 2px solid var(--ink);
-      box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 34px;
+      font-size: 32px;
       flex-shrink: 0;
     }
 
@@ -260,56 +243,104 @@
 
     .focus-name {
       font-size: 24px;
-      font-weight: 900;
+      font-weight: 700;
       margin: 0;
-      line-height: 1.08;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.6px;
+      line-height: 1.15;
+      color: var(--ink);
     }
 
-    .focus-meta {
+    .focus-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 7px;
     }
 
-    /* Segmented Block Meter */
-    .meter-wrap {
-      margin-bottom: 16px;
+    /* Minimal 3-Step Bar */
+    .progress-block {
+      margin-bottom: 18px;
     }
 
-    .meter-header {
+    .progress-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      margin-bottom: 8px;
     }
 
-    .focus-bars {
+    .progress-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .step-track {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
-    .focus-bar-seg {
-      height: 14px;
-      border: 2px solid var(--ink);
-      border-radius: 3px;
-      background: var(--bg);
-      transition: background 0.18s ease;
+    .step-seg {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      transition: background 0.25s ease;
     }
 
-    .focus-bar-seg.done {
-      background: var(--cobalt);
+    .step-seg.filled {
+      background: var(--ink);
     }
 
-    .focus-bar-seg.complete {
-      background: var(--emerald);
+    .step-seg.complete {
+      background: var(--sage);
     }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-subtle {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--rose-bg);
+      color: var(--rose);
+    }
+
+    .btn-full { width: 100%; }
 
     .focus-actions {
       display: flex;
@@ -323,85 +354,47 @@
       gap: 8px;
     }
 
-    /* Tactile Buttons */
-    .btn {
-      border: 2px solid var(--ink);
-      border-radius: 6px;
-      padding: 11px 14px;
-      font-family: var(--font-mono);
+    .toggle-pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
       font-size: 12.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-      color: var(--ink);
-      background: var(--surface);
+      transition: all 0.15s ease;
     }
 
-    .btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0 0 0 var(--ink);
+    .toggle-pill-btn.active {
+      background: var(--sage-bg);
+      border-color: var(--sage-border);
+      color: var(--sage);
+      font-weight: 600;
     }
 
-    .btn-primary {
-      background: var(--ink);
-      color: var(--accent);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: var(--ink);
-    }
-
-    .btn-cobalt {
-      background: var(--cobalt);
-      color: #FFFFFF;
-    }
-
-    .btn-danger {
-      background: var(--vermilion-soft);
-      color: #991B1B;
-      border-color: var(--ink);
-    }
-
-    .btn-full { width: 100%; }
-
-    .pin-btn {
-      border: 2px solid var(--ink);
-      border-radius: 6px;
+    .ghost-next-btn {
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
-      padding: 9px 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
 
-    .pin-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0 0 0 var(--ink);
-    }
+    .ghost-next-btn:active { background: var(--surface-subtle); }
 
-    .pin-btn.active {
-      background: var(--cobalt-soft);
-      color: #1E3A8A;
-    }
-
-    /* Previous Food Strip */
-    .prev-food-bar {
-      background: var(--surface-alt);
-      border-top: 2px solid var(--ink);
-      padding: 11px 14px;
+    /* Previous Food Footer inside Focus Card */
+    .prev-food-row {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -409,259 +402,251 @@
       flex-wrap: wrap;
     }
 
-    .prev-food-info {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      font-weight: 700;
+    .prev-food-label {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .prev-food-info strong {
+    .prev-food-label strong {
       color: var(--ink);
+      font-weight: 600;
     }
 
-    .prev-food-btns {
+    .prev-food-actions {
       display: flex;
       gap: 6px;
     }
 
-    .mini-btn {
-      border: 2px solid var(--ink);
+    .tiny-btn {
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
-      border-radius: 5px;
-      padding: 4px 8px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: 2px 2px 0 var(--ink);
+      transition: background 0.12s ease;
     }
 
-    .mini-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 0 0 0 var(--ink);
+    .tiny-btn:active { background: var(--surface-subtle); }
+
+    .tiny-btn.primary {
+      background: var(--surface-subtle);
+      border-color: transparent;
     }
 
-    .mini-btn.accent {
-      background: var(--accent);
-    }
-
-    /* Bento Progress Metrics (Replaces Rings) */
-    .bento-grid {
+    /* Overview Metrics */
+    .metrics-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
       margin-bottom: 14px;
     }
 
-    .bento-card {
+    .metric-card {
       background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
 
-    .bento-card:active {
-      transform: translate(2px, 2px);
+    .metric-card:active { transform: scale(0.98); }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .metric-value span {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-tertiary);
+      letter-spacing: 0;
+    }
+
+    .slim-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      margin: 12px 0 8px;
+      overflow: hidden;
+    }
+
+    .slim-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--sage);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slim-bar-fill.neutral {
+      background: var(--ink);
+    }
+
+    .metric-sub {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Minimal Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 8px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
     }
 
-    .bento-kicker {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .bento-big {
-      font-family: var(--font-mono);
-      font-size: 28px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -1px;
-    }
-
-    .bento-big span {
-      font-size: 13px;
-      color: var(--ink-muted);
-      font-weight: 700;
-    }
-
-    .bento-bar-track {
-      height: 8px;
-      background: var(--bg);
-      border: 1.5px solid var(--ink);
-      border-radius: 3px;
-      margin: 10px 0 6px;
-      overflow: hidden;
-    }
-
-    .bento-bar-fill {
-      height: 100%;
-      background: var(--cobalt);
-      transition: width 0.35s ease;
-    }
-
-    .bento-bar-fill.allergen {
-      background: var(--marigold);
-    }
-
-    .bento-sub {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    /* Quick Stats Strip */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 2px solid var(--ink);
-      border-radius: var(--radius);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-      overflow: hidden;
-    }
-
-    .stat-cell {
-      padding: 11px 6px;
+    .stat-item {
       text-align: center;
-      border-right: 2px solid var(--ink);
+      position: relative;
     }
 
-    .stat-cell:last-child { border-right: none; }
+    .stat-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: var(--border);
+    }
 
-    .stat-val {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1.1;
+    .stat-num {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
     }
 
     .stat-lbl {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-top: 4px;
-      letter-spacing: 0.4px;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+      font-weight: 500;
     }
 
-    /* Pills / Tags */
-    .pill {
+    /* Tags / Pills */
+    .tag {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 4px;
-      border: 1.5px solid var(--ink);
-      background: var(--bg);
-      color: var(--ink);
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
     }
 
-    .pill-allergen {
-      background: var(--marigold-soft);
-      color: #854D0E;
+    .tag-allergen {
+      background: var(--amber-bg);
+      color: var(--amber);
     }
 
-    .pill-reaction {
-      background: var(--vermilion-soft);
-      color: #991B1B;
+    .tag-reaction {
+      background: var(--rose-bg);
+      color: var(--rose);
     }
 
-    .pill-ok {
-      background: var(--emerald-soft);
-      color: #065F46;
+    .tag-sage {
+      background: var(--sage-bg);
+      color: var(--sage);
     }
 
-    /* Meal Items */
-    .meal-date-header {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--ink);
-      background: var(--accent);
-      display: inline-block;
-      padding: 3px 8px;
-      border: 2px solid var(--ink);
-      border-radius: 4px;
-      margin: 14px 0 8px;
+    /* Meal List */
+    .date-divider {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin: 18px 2px 8px;
     }
 
-    .meal-item {
-      background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: 8px;
-      padding: 11px 12px;
-      margin-bottom: 9px;
+    .date-divider:first-child { margin-top: 4px; }
+
+    .meal-row {
       display: flex;
       align-items: flex-start;
-      gap: 11px;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .meal-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .meal-row:first-child { padding-top: 2px; }
+
+    .meal-card-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
     }
 
-    .meal-item:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0 0 0 var(--ink);
-    }
+    .meal-card-item:active { background: #FCFCFD; }
 
-    .meal-emoji {
+    .meal-icon {
       width: 40px;
       height: 40px;
-      border-radius: 6px;
-      border: 2px solid var(--ink);
+      border-radius: 12px;
       background: var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
+      font-size: 20px;
       flex-shrink: 0;
     }
 
-    .meal-body {
+    .meal-content {
       flex: 1;
       min-width: 0;
     }
 
     .meal-top {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 8px;
     }
 
     .meal-name {
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .meal-date-lbl {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--ink-muted);
-      font-weight: 700;
-      text-transform: uppercase;
+    .meal-date {
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
       flex-shrink: 0;
     }
 
@@ -673,40 +658,48 @@
     }
 
     .meal-notes {
-      font-size: 12px;
-      color: var(--ink-muted);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
       margin-top: 6px;
-      line-height: 1.35;
-      border-left: 2px solid var(--ink);
-      padding-left: 8px;
+      line-height: 1.4;
     }
 
-    /* Search & Filter Chips */
+    /* Search & Filters */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-tertiary);
+      pointer-events: none;
+    }
+
     .search-box {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 6px;
-      border: 2px solid var(--ink);
+      padding: 11px 14px 11px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
       background: var(--surface);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
+      font-family: var(--font);
+      font-size: 14px;
       color: var(--ink);
-      margin-bottom: 10px;
-      box-shadow: var(--shadow-sm);
       outline: none;
+      transition: border-color 0.15s ease;
     }
 
-    .search-box:focus {
-      background: #FFFDF0;
-    }
+    .search-box:focus { border-color: var(--ink); }
 
     .chips-scroll {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
-      padding: 2px 0 8px;
-      margin-bottom: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 6px;
       scrollbar-width: none;
     }
 
@@ -714,69 +707,73 @@
 
     .filter-chip {
       flex-shrink: 0;
-      border: 2px solid var(--ink);
+      border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--ink);
-      border-radius: 5px;
-      padding: 6px 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
       cursor: pointer;
-      box-shadow: 2px 2px 0 var(--ink);
+      transition: all 0.15s ease;
     }
 
     .filter-chip.active {
       background: var(--ink);
-      color: var(--accent);
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0 var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+      font-weight: 600;
     }
 
     /* 100 Foods Grid */
+    .foods-summary {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin: 2px 2px 12px;
+    }
+
     .foods-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     .food-tile {
       background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: 8px;
-      padding: 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      box-shadow: var(--shadow-sm);
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.1s ease;
     }
 
-    .food-tile:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0 0 0 var(--ink);
-    }
+    .food-tile:active { transform: scale(0.98); }
 
     .food-tile.in-progress {
-      background: var(--cobalt-soft);
+      border-color: var(--border-strong);
     }
 
     .food-tile.completed {
-      background: var(--emerald-soft);
+      background: #FAFDFB;
+      border-color: var(--sage-border);
     }
 
     .food-tile-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 5px;
+      gap: 6px;
     }
 
     .food-tile-name {
       font-size: 13.5px;
-      font-weight: 800;
-      line-height: 1.15;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
     }
 
     .food-tile-emoji {
@@ -789,41 +786,35 @@
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      flex-wrap: wrap;
     }
 
     .food-cat {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      font-weight: 700;
+      font-size: 11px;
+      color: var(--ink-tertiary);
     }
 
-    .count-badge {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 900;
-      padding: 2px 6px;
-      border-radius: 4px;
-      border: 1.5px solid var(--ink);
-      background: var(--surface);
+    .count-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
       color: var(--ink);
     }
 
-    .count-badge.done {
-      background: var(--ink);
-      color: var(--accent);
+    .count-pill.done {
+      background: var(--sage-bg);
+      color: var(--sage);
     }
 
-    /* Allergens List */
+    /* Allergen Cards */
     .allergen-card {
       background: var(--surface);
-      border: 2px solid var(--ink);
-      border-radius: 8px;
-      padding: 14px;
-      margin-bottom: 11px;
-      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
     }
 
     .allergen-top {
@@ -833,18 +824,17 @@
       gap: 10px;
     }
 
-    .allergen-info {
+    .allergen-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
     }
 
     .allergen-icon {
       width: 40px;
       height: 40px;
-      border-radius: 6px;
-      border: 2px solid var(--ink);
-      background: var(--marigold-soft);
+      border-radius: 12px;
+      background: var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -852,47 +842,42 @@
     }
 
     .allergen-name {
-      font-size: 15px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.2px;
+      font-size: 14.5px;
+      font-weight: 600;
     }
 
-    .allergen-sub {
-      margin-top: 4px;
+    .allergen-status {
+      margin-top: 3px;
     }
 
-    .exposure-bar-row {
+    .exp-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-top: 12px;
       gap: 10px;
+      margin-top: 13px;
     }
 
-    .exposure-dots {
+    .exp-segs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 5px;
       flex: 1;
     }
 
     .exp-seg {
-      height: 10px;
-      border: 1.5px solid var(--ink);
-      border-radius: 3px;
-      background: var(--bg);
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
     }
 
-    .exp-seg.filled { background: var(--emerald); }
-    .exp-seg.flagged { background: var(--vermilion); }
+    .exp-seg.filled { background: var(--sage); }
+    .exp-seg.flagged { background: var(--rose); }
 
-    .exp-text {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      min-width: 82px;
+    .exp-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      min-width: 72px;
       text-align: right;
     }
 
@@ -903,11 +888,13 @@
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 520px;
+      max-width: 480px;
       height: calc(var(--nav-height) + env(safe-area-inset-bottom));
       padding-bottom: env(safe-area-inset-bottom);
-      background: var(--surface);
-      border-top: 2px solid var(--ink);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       z-index: 30;
@@ -915,39 +902,43 @@
 
     .nav-item {
       border: none;
-      border-right: 1.5px solid var(--ink);
-      background: var(--surface);
+      background: none;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      color: var(--ink-muted);
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 800;
-      text-transform: uppercase;
+      gap: 4px;
+      color: var(--ink-tertiary);
+      font-family: var(--font);
+      font-size: 10.5px;
+      font-weight: 500;
       cursor: pointer;
       padding: 6px 2px;
+      transition: color 0.15s ease;
     }
 
-    .nav-item:last-child { border-right: none; }
-
-    .nav-item .nav-icon {
-      font-size: 18px;
-      line-height: 1;
+    .nav-item svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 1.8;
     }
 
     .nav-item.active {
-      background: var(--accent);
       color: var(--ink);
+      font-weight: 600;
     }
 
-    /* Modal */
+    .nav-item.active svg {
+      stroke-width: 2.2;
+    }
+
+    /* Modal Sheet */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(20, 20, 22, 0.65);
+      background: rgba(17, 19, 21, 0.36);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       z-index: 50;
       display: none;
       align-items: flex-end;
@@ -957,122 +948,125 @@
     .modal-overlay.open { display: flex; }
 
     .modal-sheet {
-      background: var(--bg);
+      background: var(--surface);
       width: 100%;
-      max-width: 520px;
+      max-width: 480px;
       max-height: 92vh;
-      border-top: 3px solid var(--ink);
-      border-left: 2px solid var(--ink);
-      border-right: 2px solid var(--ink);
-      border-radius: 14px 14px 0 0;
-      padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+      border-radius: 24px 24px 0 0;
+      padding: 10px 20px calc(24px + env(safe-area-inset-bottom));
       overflow-y: auto;
-      animation: slideUp 0.18s ease-out;
+      animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes slideUp {
+    @keyframes sheetUp {
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 14px;
     }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 2px solid var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .modal-header h2 {
       margin: 0;
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
     }
 
     .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      border: 2px solid var(--ink);
-      background: var(--surface);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
       font-size: 16px;
-      font-weight: 900;
       cursor: pointer;
-      color: var(--ink);
-      box-shadow: 2px 2px 0 var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       position: relative;
     }
 
     .form-label {
       display: block;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 900;
-      color: var(--ink);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 7px;
     }
 
     .form-input, .form-textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: 2px solid var(--ink);
-      font-size: 14px;
-      font-weight: 600;
-      font-family: inherit;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      font-family: var(--font);
       color: var(--ink);
-      background: var(--surface);
+      background: var(--bg);
       outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .form-input:focus, .form-textarea:focus {
-      background: #FFFDF0;
-      box-shadow: 3px 3px 0 var(--ink);
+      background: var(--surface);
+      border-color: var(--ink);
     }
 
     .chip-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
     }
 
     .choice-chip {
-      border: 2px solid var(--ink);
+      border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--ink);
-      border-radius: 5px;
-      padding: 7px 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
+      color: var(--ink-secondary);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
       cursor: pointer;
+      transition: all 0.12s ease;
     }
 
     .choice-chip.selected {
-      background: var(--accent);
-      box-shadow: 2px 2px 0 var(--ink);
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+      font-weight: 600;
     }
 
     .choice-chip.allergen-selected {
-      background: var(--marigold);
-      box-shadow: 2px 2px 0 var(--ink);
+      background: var(--amber-bg);
+      border-color: #F3D19C;
+      color: var(--amber);
+      font-weight: 600;
     }
 
     .choice-chip.reaction-selected {
-      background: var(--vermilion);
-      color: #FFFFFF;
-      box-shadow: 2px 2px 0 var(--ink);
+      background: var(--rose-bg);
+      border-color: #F3BAC4;
+      color: var(--rose);
+      font-weight: 600;
     }
 
     .enjoy-grid {
@@ -1082,40 +1076,40 @@
     }
 
     .enjoy-btn {
-      border: 2px solid var(--ink);
+      border: 1px solid var(--border);
       background: var(--surface);
-      border-radius: 6px;
-      padding: 8px 3px;
+      border-radius: 12px;
+      padding: 9px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       cursor: pointer;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: all 0.12s ease;
     }
 
     .enjoy-btn span.emo { font-size: 20px; }
 
     .enjoy-btn.selected {
-      background: var(--accent);
-      box-shadow: 2px 2px 0 var(--ink);
+      background: var(--surface-subtle);
+      border-color: var(--ink);
+      color: var(--ink);
+      font-weight: 600;
     }
 
     /* Autocomplete */
     .autocomplete-list {
       position: absolute;
-      top: 100%;
+      top: calc(100% + 4px);
       left: 0;
       right: 0;
       background: var(--surface);
-      border: 2px solid var(--ink);
-      border-top: none;
-      border-radius: 0 0 6px 6px;
-      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(17, 19, 21, 0.1);
       max-height: 190px;
       overflow-y: auto;
       z-index: 60;
@@ -1125,43 +1119,40 @@
     .autocomplete-list.show { display: block; }
 
     .auto-item {
-      padding: 10px 12px;
+      padding: 10px 13px;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1.5px solid var(--surface-alt);
+      border-bottom: 1px solid var(--border);
     }
 
     .auto-item:last-child { border-bottom: none; }
-    .auto-item:hover { background: var(--accent); }
+    .auto-item:hover { background: var(--bg); }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: calc(var(--nav-height) + 16px + env(safe-area-inset-bottom));
+      bottom: calc(var(--nav-height) + 18px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      transform: translateX(-50%) translateY(16px);
       background: var(--ink);
-      color: var(--accent);
-      border: 2px solid var(--accent);
+      color: #FFFFFF;
       padding: 10px 16px;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.18s ease;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       z-index: 80;
       white-space: nowrap;
-      max-width: 92vw;
+      max-width: 90vw;
       overflow: hidden;
       text-overflow: ellipsis;
-      box-shadow: 4px 4px 0 rgba(20, 20, 22, 0.35);
+      box-shadow: 0 8px 24px rgba(17, 19, 21, 0.18);
     }
 
     .toast.show {
@@ -1169,19 +1160,21 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Settings Rows */
     .setting-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1.5px dashed var(--ink);
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
     }
 
     .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .setting-row:first-of-type { padding-top: 2px; }
 
-    .setting-title { font-size: 13.5px; font-weight: 800; }
-    .setting-desc { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+    .setting-title { font-size: 14px; font-weight: 600; }
+    .setting-desc { font-size: 12px; color: var(--ink-secondary); margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -1189,64 +1182,60 @@
     <!-- Top Header -->
     <header class="top-header">
       <div class="brand">
-        <div class="brand-mark">FB</div>
-        <div>
-          <h1 id="appTitle">FirstBites</h1>
-          <p id="appSubtitle">Solids Field Guide // 06M+</p>
-        </div>
+        <h1 id="appTitle">FirstBites</h1>
+        <p id="appSubtitle">Solid food tracker</p>
       </div>
-      <button class="header-add-btn" onclick="openMealModal()">+ Log Any</button>
+      <button class="header-add-btn" onclick="openMealModal()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Log any
+      </button>
     </header>
 
     <!-- HOME VIEW -->
     <main id="view-home" class="view active">
-      <!-- CURRENT / NEXT FOOD FOCUS CARD -->
       <div id="focusFoodCard" class="focus-card"></div>
 
-      <!-- Bento Progress Cards -->
-      <div class="bento-grid">
-        <div class="bento-card" onclick="switchTab('foods')">
-          <div class="bento-kicker">100 First Foods</div>
-          <div class="bento-big"><span id="foodsTriedCount" style="font-size:28px; color:var(--ink);">0</span><span>/100</span></div>
-          <div class="bento-bar-track"><div id="barFoods" class="bento-bar-fill" style="width:0%"></div></div>
-          <div class="bento-sub" id="foodsPercentSub">0 done (3x)</div>
+      <div class="metrics-grid">
+        <div class="metric-card" onclick="switchTab('foods')">
+          <div class="metric-label">100 First Foods</div>
+          <div class="metric-value tabular"><span id="foodsTriedCount" style="font-size:26px; font-weight:700; color:var(--ink);">0</span><span> / 100</span></div>
+          <div class="slim-bar"><div id="barFoods" class="slim-bar-fill" style="width:0%"></div></div>
+          <div class="metric-sub tabular" id="foodsPercentSub">0 completed</div>
         </div>
 
-        <div class="bento-card" onclick="switchTab('allergens')">
-          <div class="bento-kicker">Top 9 Allergens</div>
-          <div class="bento-big"><span id="allergensDoneCount" style="font-size:28px; color:var(--ink);">0</span><span>/09</span></div>
-          <div class="bento-bar-track"><div id="barAllergens" class="bento-bar-fill allergen" style="width:0%"></div></div>
-          <div class="bento-sub" id="allergensSub">9 remaining</div>
+        <div class="metric-card" onclick="switchTab('allergens')">
+          <div class="metric-label">Top 9 Allergens</div>
+          <div class="metric-value tabular"><span id="allergensDoneCount" style="font-size:26px; font-weight:700; color:var(--ink);">0</span><span> / 9</span></div>
+          <div class="slim-bar"><div id="barAllergens" class="slim-bar-fill neutral" style="width:0%"></div></div>
+          <div class="metric-sub tabular" id="allergensSub">9 remaining</div>
         </div>
       </div>
 
-      <!-- Quick Stats Strip -->
-      <div class="stats-strip">
-        <div class="stat-cell">
-          <div class="stat-val" id="statMeals">0</div>
-          <div class="stat-lbl">Total Logs</div>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-num tabular" id="statMeals">0</div>
+          <div class="stat-lbl">Total logs</div>
         </div>
-        <div class="stat-cell">
-          <div class="stat-val" id="statFavorites">0</div>
-          <div class="stat-lbl">😍 Loved</div>
+        <div class="stat-item">
+          <div class="stat-num tabular" id="statFavorites">0</div>
+          <div class="stat-lbl">Favorites</div>
         </div>
-        <div class="stat-cell">
-          <div class="stat-val" id="statTryAgain">0</div>
-          <div class="stat-lbl">↻ Retry</div>
+        <div class="stat-item">
+          <div class="stat-num tabular" id="statTryAgain">0</div>
+          <div class="stat-lbl">Try again</div>
         </div>
       </div>
 
-      <!-- Recent Meals -->
       <div class="card">
-        <div class="section-title">
-          <span>Recent Entries</span>
-          <button class="link-btn" onclick="switchTab('log')">View All →</button>
+        <div class="section-header">
+          <h3 class="section-title">Recent meals</h3>
+          <button class="text-btn" onclick="switchTab('log')">See all</button>
         </div>
         <div id="homeRecentMeals"></div>
       </div>
     </main>
 
-    <!-- MEAL JOURNAL (LOG) VIEW -->
+    <!-- MEAL JOURNAL VIEW -->
     <main id="view-log" class="view">
       <div class="chips-scroll" id="logMealFilters">
         <button class="filter-chip active" data-meal="All" onclick="setLogMealFilter('All')">All</button>
@@ -1256,111 +1245,118 @@
         <button class="filter-chip" data-meal="Snack" onclick="setLogMealFilter('Snack')">Snack</button>
       </div>
       <div class="chips-scroll" id="logReactionFilters">
-        <button class="filter-chip active" data-react="All" onclick="setLogReactionFilter('All')">All Reactions</button>
-        <button class="filter-chip" data-react="None" onclick="setLogReactionFilter('None')">Clear</button>
-        <button class="filter-chip" data-react="Flagged" onclick="setLogReactionFilter('Flagged')">⚠️ Flagged</button>
+        <button class="filter-chip active" data-react="All" onclick="setLogReactionFilter('All')">All reactions</button>
+        <button class="filter-chip" data-react="None" onclick="setLogReactionFilter('None')">No reaction</button>
+        <button class="filter-chip" data-react="Flagged" onclick="setLogReactionFilter('Flagged')">Flagged</button>
       </div>
       <div id="mealLogList"></div>
     </main>
 
     <!-- 100 FIRST FOODS VIEW -->
     <main id="view-foods" class="view">
-      <input type="text" id="foodSearch" class="search-box" placeholder="SEARCH 100 FOODS..." oninput="renderFoodsView()" />
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="foodSearch" class="search-box" placeholder="Search 100 starter foods" oninput="renderFoodsView()" />
+      </div>
       <div class="chips-scroll" id="foodCategoryFilters"></div>
-      <div id="foodsCountSummary" style="font-family:var(--font-mono); font-size:11px; color:var(--ink-muted); font-weight:800; text-transform:uppercase; margin: 0 2px 10px;"></div>
+      <div id="foodsCountSummary" class="foods-summary tabular"></div>
       <div class="foods-grid" id="foodsGrid"></div>
     </main>
 
     <!-- TOP 9 ALLERGENS VIEW -->
     <main id="view-allergens" class="view">
-      <div class="card" style="background: var(--marigold-soft);">
-        <div class="section-title" style="margin-bottom:8px;">Allergen Protocol</div>
-        <p style="margin:0; font-size:12.5px; font-weight:600; line-height:1.45;">
-          Track 3 early exposures per Top 9 allergen. Tap <strong>+ LOG</strong> to record an exposure and watch for reactions. Always follow your pediatrician's guidance.
+      <div class="card" style="padding:15px 16px;">
+        <p style="margin:0; font-size:13px; color:var(--ink-secondary); line-height:1.5;">
+          Track 3 early exposures for each Top 9 allergen. Tap <strong style="color:var(--ink);">Log</strong> to record an exposure and note any reactions. Always follow your pediatrician's guidance.
         </p>
       </div>
       <div id="allergensList"></div>
     </main>
 
-    <!-- SETTINGS & BACKUP VIEW -->
+    <!-- SETTINGS VIEW -->
     <main id="view-settings" class="view">
       <div class="card">
-        <div class="section-title">Baby Profile</div>
-        <div class="form-group" style="margin-bottom:10px;">
-          <label class="form-label">Baby's Name (Optional)</label>
+        <div class="section-header"><h3 class="section-title">Baby profile</h3></div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Name (optional)</label>
           <input type="text" id="babyNameInput" class="form-input" placeholder="e.g., Leo" oninput="saveProfile()" />
         </div>
         <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label">Solids Start Date</label>
+          <label class="form-label">Solids start date</label>
           <input type="date" id="startDateInput" class="form-input" onchange="saveProfile()" />
         </div>
       </div>
 
       <div class="card">
-        <div class="section-title">Export & Backup</div>
+        <div class="section-header"><h3 class="section-title">Export &amp; backup</h3></div>
         <div class="setting-row">
           <div>
-            <div class="setting-title">Pediatrician CSV Export</div>
-            <div class="setting-desc">Download all logged meals, allergens & reactions</div>
+            <div class="setting-title">Pediatrician CSV</div>
+            <div class="setting-desc">Export meals, allergens, and reactions</div>
           </div>
-          <button class="btn btn-accent" style="padding:8px 11px;" onclick="exportCSV()">CSV</button>
+          <button class="btn btn-subtle" style="padding:8px 13px; font-size:12.5px;" onclick="exportCSV()">Export</button>
         </div>
         <div class="setting-row">
           <div>
-            <div class="setting-title">JSON Backup</div>
-            <div class="setting-desc">Save a full backup file to your device</div>
+            <div class="setting-title">JSON backup</div>
+            <div class="setting-desc">Save a full copy to your device</div>
           </div>
-          <button class="btn" style="padding:8px 11px;" onclick="exportJSON()">Backup</button>
+          <button class="btn btn-outline" style="padding:8px 13px; font-size:12.5px;" onclick="exportJSON()">Save</button>
         </div>
         <div class="setting-row">
           <div>
-            <div class="setting-title">Restore from JSON</div>
-            <div class="setting-desc">Import a previously saved backup file</div>
+            <div class="setting-title">Restore backup</div>
+            <div class="setting-desc">Import a saved JSON file</div>
           </div>
-          <button class="btn" style="padding:8px 11px;" onclick="document.getElementById('importFile').click()">Restore</button>
+          <button class="btn btn-outline" style="padding:8px 13px; font-size:12.5px;" onclick="document.getElementById('importFile').click()">Import</button>
           <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
         </div>
       </div>
 
       <div class="card">
-        <div class="section-title">Queue & Data</div>
+        <div class="section-header"><h3 class="section-title">Queue &amp; data</h3></div>
         <div class="setting-row">
           <div>
-            <div class="setting-title">Restore Skipped Foods</div>
-            <div class="setting-desc">Bring back any foods you skipped in the queue</div>
+            <div class="setting-title">Restore skipped foods</div>
+            <div class="setting-desc">Return skipped items to the suggestion queue</div>
           </div>
-          <button class="btn" style="padding:8px 11px;" onclick="resetSkippedFoods()">Restore</button>
+          <button class="btn btn-outline" style="padding:8px 13px; font-size:12.5px;" onclick="resetSkippedFoods()">Restore</button>
         </div>
         <div class="setting-row">
           <div>
-            <div class="setting-title">Reset to Starter State</div>
-            <div class="setting-desc">Clear logs and keep Avocado as first completed item</div>
+            <div class="setting-title">Reset app data</div>
+            <div class="setting-desc">Clear logs and keep Avocado as completed</div>
           </div>
-          <button class="btn btn-danger" style="padding:8px 11px;" onclick="resetAllData()">Reset</button>
+          <button class="btn btn-danger" style="padding:8px 13px; font-size:12.5px;" onclick="resetAllData()">Reset</button>
         </div>
       </div>
 
-      <p style="text-align:center; font-family:var(--font-mono); font-size:10.5px; color:var(--ink-muted); margin-top:10px; text-transform:uppercase;">
-        Local-first storage // Offline ready
+      <p style="text-align:center; font-size:12px; color:var(--ink-tertiary); margin-top:12px;">
+        All data is stored privately on your device.
       </p>
     </main>
 
     <!-- BOTTOM NAV -->
     <nav class="bottom-nav">
       <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
-        <span class="nav-icon">◈</span><span>Home</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.5"/></svg>
+        <span>Home</span>
       </button>
       <button class="nav-item" data-tab="log" onclick="switchTab('log')">
-        <span class="nav-icon">≡</span><span>Log</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span>Journal</span>
       </button>
       <button class="nav-item" data-tab="foods" onclick="switchTab('foods')">
-        <span class="nav-icon">⊞</span><span>100</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>100 Foods</span>
       </button>
       <button class="nav-item" data-tab="allergens" onclick="switchTab('allergens')">
-        <span class="nav-icon">△</span><span>Allergens</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Allergens</span>
       </button>
       <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
-        <span class="nav-icon">⚙</span><span>Config</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
       </button>
     </nav>
   </div>
@@ -1368,16 +1364,17 @@
   <!-- ADD / EDIT MEAL MODAL -->
   <div id="mealModal" class="modal-overlay" onclick="handleModalBackdrop(event)">
     <div class="modal-sheet">
+      <div class="sheet-handle"></div>
       <div class="modal-header">
-        <h2 id="modalTitle">Log Entry</h2>
-        <button class="close-btn" onclick="closeMealModal()">✕</button>
+        <h2 id="modalTitle">Log meal</h2>
+        <button class="close-btn" onclick="closeMealModal()" aria-label="Close">✕</button>
       </div>
 
       <input type="hidden" id="editMealId" />
 
       <div class="form-group">
-        <label class="form-label">Food Name</label>
-        <input type="text" id="foodNameInput" class="form-input" placeholder="e.g., Sweet Potato, Oatmeal, Peanut Butter..." autocomplete="off" oninput="onFoodNameInput()" onfocus="onFoodNameInput()" />
+        <label class="form-label">Food</label>
+        <input type="text" id="foodNameInput" class="form-input" placeholder="e.g., Sweet Potato, Oatmeal..." autocomplete="off" oninput="onFoodNameInput()" onfocus="onFoodNameInput()" />
         <div id="autocompleteList" class="autocomplete-list"></div>
       </div>
 
@@ -1387,22 +1384,22 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Meal Type</label>
+        <label class="form-label">Meal</label>
         <div class="chip-group" id="mealTypeChips"></div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">Preparation Style</label>
+        <label class="form-label">Preparation</label>
         <div class="chip-group" id="prepStyleChips"></div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">Reception</label>
+        <label class="form-label">How did it go?</label>
         <div class="enjoy-grid" id="enjoymentGrid"></div>
       </div>
 
       <div class="form-group">
-        <label class="form-label">Top 9 Allergens (Auto-Detected)</label>
+        <label class="form-label">Allergens (auto-detected)</label>
         <div class="chip-group" id="allergenChips"></div>
       </div>
 
@@ -1412,13 +1409,13 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Notes (Optional)</label>
-        <textarea id="mealNotesInput" class="form-textarea" rows="2" placeholder="Mixed with milk, texture notes, reactions..."></textarea>
+        <label class="form-label">Notes (optional)</label>
+        <textarea id="mealNotesInput" class="form-textarea" rows="2" placeholder="Mixed with milk, texture notes, amount eaten..."></textarea>
       </div>
 
-      <div style="display:flex; gap:10px; margin-top:16px;">
+      <div style="display:flex; gap:10px; margin-top:18px;">
         <button id="deleteMealBtn" class="btn btn-danger" style="display:none;" onclick="deleteCurrentMeal()">Delete</button>
-        <button class="btn btn-primary btn-full" onclick="saveMeal()">Save Entry</button>
+        <button class="btn btn-primary btn-full" onclick="saveMeal()">Save meal</button>
       </div>
     </div>
   </div>
@@ -1536,7 +1533,7 @@
     const TOP_9_ALLERGENS = [
       { id: "Peanut", label: "Peanut", icon: "🥜", sampleFood: "Peanut Butter (thinned)", keywords: ["peanut", "bamba"] },
       { id: "Egg", label: "Egg", icon: "🥚", sampleFood: "Egg", keywords: ["egg", "omelet", "frittata"] },
-      { id: "Milk", label: "Milk / Dairy", icon: "🥛", sampleFood: "Plain Whole Yogurt", keywords: ["milk", "yogurt", "cheese", "butter", "ghee", "ricotta", "mozzarella", "cheddar", "kefir", "cream"] },
+      { id: "Milk", label: "Milk & Dairy", icon: "🥛", sampleFood: "Plain Whole Yogurt", keywords: ["milk", "yogurt", "cheese", "butter", "ghee", "ricotta", "mozzarella", "cheddar", "kefir", "cream"] },
       { id: "Tree Nut", label: "Tree Nut", icon: "🌰", sampleFood: "Almond Butter (thinned)", keywords: ["almond", "cashew", "walnut", "pecan", "pistachio", "hazelnut", "macadamia", "brazil nut", "pine nut", "tree nut"] },
       { id: "Soy", label: "Soy", icon: "🫛", sampleFood: "Tofu", keywords: ["soy", "tofu", "edamame", "tempeh", "miso"] },
       { id: "Wheat", label: "Wheat", icon: "🌾", sampleFood: "Whole Wheat Toast", keywords: ["wheat", "bread", "toast", "pasta", "couscous", "farro", "tortilla", "cracker", "pancake", "muffin", "noodle"] },
@@ -1558,7 +1555,7 @@
     const TARGET_LOGS_PER_FOOD = 3;
 
     // =========================================================
-    // STATE & STORAGE (Compatible with existing v2 data)
+    // STATE & STORAGE (Compatible with v2 data)
     // =========================================================
     const STORAGE_KEY = "firstbites_data_v2";
     const LEGACY_KEY = "firstbites_data_v1";
@@ -1713,10 +1710,10 @@
       if (!current) return;
       if (state.focus.pinnedFood && normalizeFood(state.focus.pinnedFood) === normalizeFood(current.name)) {
         state.focus.pinnedFood = null;
-        showToast("Auto-advance enabled");
+        showToast("Auto-advance turned on");
       } else {
         state.focus.pinnedFood = current.name;
-        showToast(`Locked on ${current.name}`);
+        showToast(`Staying on ${current.name}`);
       }
       saveState();
       renderHomeView();
@@ -1755,7 +1752,7 @@
       saveState();
       const next = getCurrentFocusFood();
       renderHomeView();
-      if (next) showToast(`Next up: ${next.name}`);
+      if (next) showToast(`Up next: ${next.name}`);
     }
 
     function resetSkippedFoods() {
@@ -1763,7 +1760,7 @@
       state.focus.pinnedFood = null;
       saveState();
       renderAll();
-      showToast("Queue restored");
+      showToast("Suggestion queue restored");
     }
 
     // =========================================================
@@ -1800,7 +1797,7 @@
 
     function updateHeader() {
       const name = (state.profile.babyName || "").trim();
-      document.getElementById("appTitle").textContent = name ? `${name}'s Bites` : "FirstBites";
+      document.getElementById("appTitle").textContent = name ? `${name}'s FirstBites` : "FirstBites";
     }
 
     function getEnjoymentObj(id) {
@@ -1834,15 +1831,15 @@
         if (c >= TARGET_LOGS_PER_FOOD) completedCount++;
       });
 
-      document.getElementById("foodsTriedCount").textContent = String(triedCount).padStart(2, "0");
-      document.getElementById("foodsPercentSub").textContent = `${completedCount} done (3x)`;
+      document.getElementById("foodsTriedCount").textContent = triedCount;
+      document.getElementById("foodsPercentSub").textContent = `${completedCount} completed (3x)`;
       document.getElementById("barFoods").style.width = `${triedCount}%`;
 
       const allergenIntroduced = new Set();
       meals.forEach(m => (m.allergens || []).forEach(a => allergenIntroduced.add(a)));
       const allgCount = allergenIntroduced.size;
-      document.getElementById("allergensDoneCount").textContent = String(allgCount).padStart(2, "0");
-      document.getElementById("allergensSub").textContent = allgCount === 9 ? "All 9 introduced!" : `${9 - allgCount} remaining`;
+      document.getElementById("allergensDoneCount").textContent = allgCount;
+      document.getElementById("allergensSub").textContent = allgCount === 9 ? "All introduced" : `${9 - allgCount} remaining`;
       document.getElementById("barAllergens").style.width = `${Math.round((allgCount / 9) * 100)}%`;
 
       document.getElementById("statMeals").textContent = meals.length;
@@ -1861,9 +1858,9 @@
       const recentContainer = document.getElementById("homeRecentMeals");
       const recent = [...meals].sort(compareMealsDesc).slice(0, 4);
       if (recent.length === 0) {
-        recentContainer.innerHTML = `<p style="margin:6px 0 2px; font-family:var(--font-mono); font-size:12px; color:var(--ink-muted); text-align:center;">NO ENTRIES LOGGED YET.</p>`;
+        recentContainer.innerHTML = `<p style="margin:4px 0; font-size:13px; color:var(--ink-tertiary); text-align:center;">No meals logged yet.</p>`;
       } else {
-        recentContainer.innerHTML = recent.map(m => renderMealCardHTML(m, true)).join("");
+        recentContainer.innerHTML = recent.map(m => renderMealRowHTML(m, true)).join("");
       }
     }
 
@@ -1873,15 +1870,11 @@
 
       if (!current) {
         container.innerHTML = `
-          <div class="focus-banner">
-            <span class="focus-badge">★ MILESTONE COMPLETE</span>
-            <span class="focus-step-text">100 / 100</span>
-          </div>
-          <div class="focus-inner" style="text-align:center;">
-            <div style="font-size:36px; margin-bottom:6px;">🎉</div>
-            <h2 style="margin:0 0 6px; font-size:20px; font-weight:900;">ALL 100 FOODS COMPLETED!</h2>
-            <p style="margin:0 0 14px; font-size:13px; color:var(--ink-muted);">Every starter food has been logged at least 3 times.</p>
-            <button class="btn btn-primary btn-full" onclick="openMealModal()">+ Log Any Food</button>
+          <div style="text-align:center; padding:8px 0;">
+            <div style="font-size:32px; margin-bottom:8px;">🎉</div>
+            <h2 style="margin:0 0 6px; font-size:20px; font-weight:700; letter-spacing:-0.4px;">All 100 foods completed</h2>
+            <p style="margin:0 0 16px; font-size:13.5px; color:var(--ink-secondary);">Every starter food has been logged at least 3 times.</p>
+            <button class="btn btn-primary btn-full" onclick="openMealModal()">Log any food</button>
           </div>
         `;
         return;
@@ -1891,78 +1884,78 @@
       const isPinned = !!state.focus.pinnedFood && normalizeFood(state.focus.pinnedFood) === normalizeFood(current.name);
       const prev = getPreviousCompletedFood(current.name);
 
-      let badgeText = count === 0 ? "▸ NEXT SUGGESTION" : "▸ ACTIVE FOOD";
-      if (isPinned) badgeText = "■ LOCKED // STAYING HERE";
+      let eyebrowText = count === 0 ? "Up next" : "Currently trying";
+      if (isPinned) eyebrowText = "Staying on this food";
 
       const segs = [0, 1, 2].map(i => {
-        let cls = "focus-bar-seg";
-        if (i < count) cls += count >= TARGET_LOGS_PER_FOOD ? " complete" : " done";
+        let cls = "step-seg";
+        if (i < count) cls += count >= TARGET_LOGS_PER_FOOD ? " complete" : " filled";
         return `<div class="${cls}"></div>`;
       }).join("");
 
       const countLabel = count >= TARGET_LOGS_PER_FOOD
-        ? `${count} LOGS [COMPLETE]`
-        : `${count} OF ${TARGET_LOGS_PER_FOOD} LOGS`;
+        ? `${count} logs · Completed`
+        : `${count} of ${TARGET_LOGS_PER_FOOD} logs`;
 
-      const allergenPill = (current.allergens || []).length > 0
-        ? `<span class="pill pill-allergen">△ ${escapeHTML(current.allergens[0])}</span>`
+      const allergenTag = (current.allergens || []).length > 0
+        ? `<span class="tag tag-allergen">${escapeHTML(current.allergens[0])}</span>`
         : "";
 
-      const prepPill = current.suggestedPrep
-        ? `<span class="pill">PREP: ${escapeHTML(current.suggestedPrep)}</span>`
+      const prepTag = current.suggestedPrep
+        ? `<span class="tag">${escapeHTML(current.suggestedPrep)}</span>`
         : "";
 
       const prevHTML = prev ? `
-        <div class="prev-food-bar">
-          <div class="prev-food-info">
-            PREV: <strong>${prev.meta.emoji} ${escapeHTML(prev.meta.name)} (${prev.count}x)</strong>
+        <div class="prev-food-row">
+          <div class="prev-food-label">
+            <span>Previous:</span>
+            <strong>${prev.meta.emoji} ${escapeHTML(prev.meta.name)} (${prev.count}x)</strong>
           </div>
-          <div class="prev-food-btns">
-            <button class="mini-btn accent" onclick="openMealModalPrefilled('${escapeJS(prev.meta.name)}')">+ Log Again</button>
-            <button class="mini-btn" onclick="makeFoodCurrent('${escapeJS(prev.meta.name)}')">Keep Active</button>
+          <div class="prev-food-actions">
+            <button class="tiny-btn primary" onclick="openMealModalPrefilled('${escapeJS(prev.meta.name)}')">+ Log again</button>
+            <button class="tiny-btn" onclick="makeFoodCurrent('${escapeJS(prev.meta.name)}')">Keep active</button>
           </div>
         </div>
       ` : "";
 
       container.innerHTML = `
-        <div class="focus-banner ${isPinned ? "pinned" : ""}">
-          <span class="focus-badge">${badgeText}</span>
-          <span class="focus-step-text">${isPinned ? "MANUAL MODE" : "AUTO-NEXT @ 3"}</span>
+        <div class="focus-eyebrow-row">
+          <span class="status-dot-label">
+            <span class="status-dot ${isPinned ? "pinned" : ""}"></span>
+            ${eyebrowText}
+          </span>
+          <span class="focus-hint">${isPinned ? "Manual advance" : "Auto-advances at 3"}</span>
         </div>
 
-        <div class="focus-inner">
-          <div class="focus-main">
-            <div class="focus-emoji">${current.emoji}</div>
-            <div class="focus-info">
-              <h2 class="focus-name">${escapeHTML(current.name)}</h2>
-              <div class="focus-meta">
-                <span class="pill">${escapeHTML(current.category)}</span>
-                ${prepPill}
-                ${allergenPill}
-              </div>
+        <div class="focus-main">
+          <div class="focus-emoji">${current.emoji}</div>
+          <div class="focus-info">
+            <h2 class="focus-name">${escapeHTML(current.name)}</h2>
+            <div class="focus-tags">
+              <span class="tag">${escapeHTML(current.category)}</span>
+              ${prepTag}
+              ${allergenTag}
             </div>
           </div>
+        </div>
 
-          <div class="meter-wrap">
-            <div class="meter-header">
-              <span>PROGRESS</span>
-              <span>${countLabel}</span>
-            </div>
-            <div class="focus-bars">${segs}</div>
+        <div class="progress-block">
+          <div class="progress-meta">
+            <span>Exposure progress</span>
+            <strong class="tabular">${countLabel}</strong>
           </div>
+          <div class="step-track">${segs}</div>
+        </div>
 
-          <div class="focus-actions">
-            <button class="btn btn-primary btn-full" onclick="openMealModalPrefilled('${escapeJS(current.name)}')">
-              + Log ${escapeHTML(current.name)}
+        <div class="focus-actions">
+          <button class="btn btn-primary btn-full" onclick="openMealModalPrefilled('${escapeJS(current.name)}')">
+            Log ${escapeHTML(current.name)}
+          </button>
+          <div class="focus-secondary-row">
+            <button class="toggle-pill-btn ${isPinned ? "active" : ""}" onclick="togglePinCurrentFood()">
+              ${isPinned ? "✓ Staying here" : "Stay on this food"}
             </button>
-            <div class="focus-secondary-row">
-              <button class="pin-btn ${isPinned ? "active" : ""}" onclick="togglePinCurrentFood()">
-                ${isPinned ? "■ Locked (Tap to Auto-Next)" : "□ Hold / Don't Auto-Next"}
-              </button>
-              <button class="btn" style="padding:9px 12px; font-size:11px;" onclick="moveToNextFood()">
-                Next →
-              </button>
-            </div>
+            <button class="ghost-next-btn" onclick="moveToNextFood()">Next →</button>
           </div>
         </div>
 
@@ -1970,30 +1963,59 @@
       `;
     }
 
-    function renderMealCardHTML(m, showDate = false) {
+    function renderMealRowHTML(m, showDate = false) {
       const meta = getFoodMeta(m.foodName);
       const emo = meta ? meta.emoji : "🥄";
       const enjoy = getEnjoymentObj(m.enjoyment);
       const hasReaction = m.reaction && m.reaction !== "None";
       const dateDisplay = showDate ? formatShortDate(m.date) : "";
 
-      const allergenPills = (m.allergens || []).map(a => `<span class="pill pill-allergen">△ ${escapeHTML(a)}</span>`).join("");
-      const reactionPill = hasReaction ? `<span class="pill pill-reaction">! ${escapeHTML(m.reaction)}</span>` : "";
+      const allergenTags = (m.allergens || []).map(a => `<span class="tag tag-allergen">${escapeHTML(a)}</span>`).join("");
+      const reactionTag = hasReaction ? `<span class="tag tag-reaction">${escapeHTML(m.reaction)}</span>` : "";
 
       return `
-        <div class="meal-item" onclick="openMealModal('${m.id}')">
-          <div class="meal-emoji">${emo}</div>
-          <div class="meal-body">
+        <div class="meal-row" onclick="openMealModal('${m.id}')">
+          <div class="meal-icon">${emo}</div>
+          <div class="meal-content">
             <div class="meal-top">
               <div class="meal-name">${escapeHTML(m.foodName)}</div>
-              ${dateDisplay ? `<div class="meal-date-lbl">${dateDisplay}</div>` : ""}
+              ${dateDisplay ? `<div class="meal-date">${dateDisplay}</div>` : ""}
             </div>
             <div class="meal-meta">
-              <span class="pill">${escapeHTML(m.mealType)}</span>
-              <span class="pill">${escapeHTML(m.prepStyle)}</span>
-              <span class="pill">${enjoy.emoji} ${enjoy.label}</span>
-              ${allergenPills}
-              ${reactionPill}
+              <span class="tag">${escapeHTML(m.mealType)}</span>
+              <span class="tag">${escapeHTML(m.prepStyle)}</span>
+              <span class="tag">${enjoy.emoji} ${enjoy.label}</span>
+              ${allergenTags}
+              ${reactionTag}
+            </div>
+            ${m.notes ? `<div class="meal-notes">${escapeHTML(m.notes)}</div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMealCardHTML(m) {
+      const meta = getFoodMeta(m.foodName);
+      const emo = meta ? meta.emoji : "🥄";
+      const enjoy = getEnjoymentObj(m.enjoyment);
+      const hasReaction = m.reaction && m.reaction !== "None";
+
+      const allergenTags = (m.allergens || []).map(a => `<span class="tag tag-allergen">${escapeHTML(a)}</span>`).join("");
+      const reactionTag = hasReaction ? `<span class="tag tag-reaction">${escapeHTML(m.reaction)}</span>` : "";
+
+      return `
+        <div class="meal-card-item" onclick="openMealModal('${m.id}')">
+          <div class="meal-icon">${emo}</div>
+          <div class="meal-content">
+            <div class="meal-top">
+              <div class="meal-name">${escapeHTML(m.foodName)}</div>
+            </div>
+            <div class="meal-meta">
+              <span class="tag">${escapeHTML(m.mealType)}</span>
+              <span class="tag">${escapeHTML(m.prepStyle)}</span>
+              <span class="tag">${enjoy.emoji} ${enjoy.label}</span>
+              ${allergenTags}
+              ${reactionTag}
             </div>
             ${m.notes ? `<div class="meal-notes">${escapeHTML(m.notes)}</div>` : ""}
           </div>
@@ -2029,7 +2051,7 @@
       filtered.sort(compareMealsDesc);
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align:center; padding:26px 16px; font-family:var(--font-mono); font-size:12px; color:var(--ink-muted);">NO ENTRIES MATCH THIS FILTER.</div>`;
+        container.innerHTML = `<div class="card" style="text-align:center; padding:28px 16px; color:var(--ink-secondary); font-size:13.5px;">No meals match this filter.</div>`;
         return;
       }
 
@@ -2041,8 +2063,8 @@
 
       let html = "";
       Object.keys(groups).sort((a, b) => b.localeCompare(a)).forEach(dateKey => {
-        html += `<div class="meal-date-header">${formatGroupDate(dateKey)}</div>`;
-        html += groups[dateKey].map(m => renderMealCardHTML(m, false)).join("");
+        html += `<div class="date-divider">${formatGroupDate(dateKey)}</div>`;
+        html += groups[dateKey].map(m => renderMealCardHTML(m)).join("");
       });
       container.innerHTML = html;
     }
@@ -2085,7 +2107,7 @@
       });
 
       const totalCompleted = HUNDRED_FOODS.filter(f => (stats[f.name.toLowerCase()]?.count || 0) >= TARGET_LOGS_PER_FOOD).length;
-      document.getElementById("foodsCountSummary").textContent = `${list.length} SHOWN // ${totalCompleted} COMPLETED (3+ LOGS)`;
+      document.getElementById("foodsCountSummary").textContent = `${list.length} foods · ${totalCompleted} completed (3+ logs)`;
 
       document.getElementById("foodsGrid").innerHTML = list.map(f => {
         const st = stats[f.name.toLowerCase()];
@@ -2094,11 +2116,11 @@
         const isProgress = cnt > 0 && cnt < TARGET_LOGS_PER_FOOD;
         const tileCls = isComplete ? "completed" : isProgress ? "in-progress" : "";
         const enjoyEmo = st ? getEnjoymentObj(st.enjoyment).emoji : f.emoji;
-        const allergenTag = f.allergens.length > 0 ? `<span class="pill pill-allergen" style="font-size:9px; padding:1px 5px;">${f.allergens[0]}</span>` : "";
+        const allergenTag = f.allergens.length > 0 ? `<span class="tag tag-allergen" style="font-size:10px; padding:1px 6px;">${f.allergens[0]}</span>` : "";
 
         let badgeHTML = "";
-        if (isComplete) badgeHTML = `<span class="count-badge done">✓ ${cnt}x</span>`;
-        else if (isProgress) badgeHTML = `<span class="count-badge">${cnt}/${TARGET_LOGS_PER_FOOD}</span>`;
+        if (isComplete) badgeHTML = `<span class="count-pill done tabular">✓ ${cnt}x</span>`;
+        else if (isProgress) badgeHTML = `<span class="count-pill tabular">${cnt}/${TARGET_LOGS_PER_FOOD}</span>`;
 
         return `
           <div class="food-tile ${tileCls}" onclick="openMealModalPrefilled('${escapeJS(f.name)}')">
@@ -2126,10 +2148,10 @@
         const count = exposures.length;
         const flagged = exposures.some(m => m.reaction && m.reaction !== "None");
 
-        let badge = `<span class="pill">Not Started</span>`;
-        if (flagged) badge = `<span class="pill pill-reaction">! Reaction Flagged</span>`;
-        else if (count >= 3) badge = `<span class="pill pill-ok">✓ Established</span>`;
-        else if (count > 0) badge = `<span class="pill pill-allergen">In Progress</span>`;
+        let badge = `<span class="tag">Not started</span>`;
+        if (flagged) badge = `<span class="tag tag-reaction">Reaction flagged</span>`;
+        else if (count >= 3) badge = `<span class="tag tag-sage">Established</span>`;
+        else if (count > 0) badge = `<span class="tag tag-allergen">In progress</span>`;
 
         const segs = [0, 1, 2].map(i => {
           let cls = "exp-seg";
@@ -2140,18 +2162,18 @@
         return `
           <div class="allergen-card">
             <div class="allergen-top">
-              <div class="allergen-info">
+              <div class="allergen-left">
                 <div class="allergen-icon">${al.icon}</div>
                 <div>
                   <div class="allergen-name">${al.label}</div>
-                  <div class="allergen-sub">${badge}</div>
+                  <div class="allergen-status">${badge}</div>
                 </div>
               </div>
-              <button class="btn btn-accent" style="padding:7px 10px; font-size:11px;" onclick="openMealModalForAllergen('${al.id}', '${escapeJS(al.sampleFood)}')">+ Log</button>
+              <button class="btn btn-subtle" style="padding:7px 13px; font-size:12.5px;" onclick="openMealModalForAllergen('${al.id}', '${escapeJS(al.sampleFood)}')">Log</button>
             </div>
-            <div class="exposure-bar-row">
-              <div class="exposure-dots">${segs}</div>
-              <div class="exp-text">${Math.min(count, 3)}/3 ${count > 3 ? `(${count}x)` : "EXP"}</div>
+            <div class="exp-row">
+              <div class="exp-segs">${segs}</div>
+              <div class="exp-count tabular">${Math.min(count, 3)} / 3 ${count > 3 ? `(${count}x)` : ""}</div>
             </div>
           </div>
         `;
@@ -2177,7 +2199,7 @@
     function openMealModal(editId = null) {
       document.getElementById("editMealId").value = editId || "";
       document.getElementById("deleteMealBtn").style.display = editId ? "inline-flex" : "none";
-      document.getElementById("modalTitle").textContent = editId ? "Edit Entry" : "Log Entry";
+      document.getElementById("modalTitle").textContent = editId ? "Edit meal" : "Log meal";
       document.getElementById("autocompleteList").classList.remove("show");
 
       if (editId) {
@@ -2319,7 +2341,7 @@
       listEl.innerHTML = matches.map(f => `
         <div class="auto-item" onclick="pickAutocomplete('${escapeJS(f.name)}')">
           <span>${f.emoji} ${escapeHTML(f.name)}</span>
-          <span style="font-family:var(--font-mono); font-size:10px; color:var(--ink-muted); text-transform:uppercase;">${f.category}</span>
+          <span style="font-size:11.5px; color:var(--ink-tertiary);">${f.category}</span>
         </div>
       `).join("");
       listEl.classList.add("show");
@@ -2362,7 +2384,7 @@
       if (editId) {
         const idx = state.meals.findIndex(m => m.id === editId);
         if (idx !== -1) state.meals[idx] = mealObj;
-        showToast("Entry updated");
+        showToast("Meal updated");
       } else {
         state.meals.push(mealObj);
         const newCount = prevCount + 1;
@@ -2373,9 +2395,9 @@
         if (isCurrentFocus && newCount === TARGET_LOGS_PER_FOOD && !isPinned) {
           state.focus.lastCompletedFood = foodName;
           const nextFood = getCurrentFocusFood();
-          showToast(nextFood ? `${foodName} done (3/3) → Next: ${nextFood.name}` : `${foodName} completed!`);
+          showToast(nextFood ? `${foodName} complete · Up next: ${nextFood.name}` : `${foodName} completed`);
         } else if (isPinned && newCount >= TARGET_LOGS_PER_FOOD) {
-          showToast(`Logged ${foodName} (${newCount}x) // Locked`);
+          showToast(`Logged ${foodName} (${newCount}x)`);
         } else {
           showToast(`Logged ${foodName} (${newCount}x)`);
         }
@@ -2394,7 +2416,7 @@
       saveState();
       closeMealModal();
       renderAll();
-      showToast("Entry deleted");
+      showToast("Meal deleted");
     }
 
     // =========================================================
@@ -2427,7 +2449,7 @@
     function exportJSON() {
       const json = JSON.stringify(state, null, 2);
       downloadFile(json, `firstbites-backup-${toLocalDateInput(new Date())}.json`, "application/json");
-      showToast("Backup downloaded");
+      showToast("Backup saved");
     }
 
     function importJSON(event) {
@@ -2445,7 +2467,7 @@
           };
           saveState();
           renderAll();
-          showToast(`Restored ${state.meals.length} entries`);
+          showToast(`Restored ${state.meals.length} meals`);
         } catch (err) {
           showToast("Invalid backup file");
         }
@@ -2517,7 +2539,7 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
     document.addEventListener("click", (e) => {
